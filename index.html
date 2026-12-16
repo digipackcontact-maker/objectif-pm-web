@@ -458,6 +458,56 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-7
 .el-scan .el-led:nth-child(2){animation-delay:.2s}.el-scan .el-led:nth-child(3){animation-delay:.4s}.el-scan .el-led:nth-child(4){animation-delay:.6s}
 .el-scan .el-led:nth-child(5){animation-delay:.8s}.el-scan .el-led:nth-child(6){animation-delay:1s}.el-scan .el-led:nth-child(7){animation-delay:1.2s}.el-scan .el-led:nth-child(8){animation-delay:1.4s}
 @keyframes elscan{0%,40%,100%{background:#22304A;box-shadow:inset 0 0 0 1px #33456A}15%{background:#6EA4FF;box-shadow:0 0 8px rgba(110,164,255,.7)}}
+/* ===== v29 : rangement (Apprendre en onglets, 5 familles, Quiz seul / à plusieurs, accueil sans redite, Patrouille repliée) ===== */
+.aph{margin-bottom:2px}
+.seg3.apt{gap:8px;margin:0 0 4px}
+.seg3.apt button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;min-height:60px;border-radius:12px;color:var(--ink)}
+.seg3.apt button b{font-family:var(--display);font-size:19px;line-height:1.05}
+.seg3.apt button span{font-size:11.5px;font-weight:600;line-height:1.2;color:var(--muted);text-align:center}
+.seg3.apt button[aria-pressed="true"] span{color:inherit;opacity:.85}
+.doms{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:2px -2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.doms::-webkit-scrollbar{display:none}
+.doms button{flex:none;appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font:inherit;font-size:14.5px;font-weight:650;white-space:nowrap;cursor:pointer}
+.doms button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.domh{display:flex;flex-direction:column;gap:2px;margin:18px 0 8px}
+.domh span{font-family:var(--body,inherit);font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;line-height:1.35}
+.modh{font-size:16px;margin:14px 0 6px;color:var(--muted)}
+.fl.nn{grid-template-columns:minmax(0,1fr) auto}
+.qprog{appearance:none;width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.qprog .st,.qe-t>span:not(.qe-leds){font-size:14px;color:var(--muted)}
+.qprog .k,.qe-online .k{font-family:var(--display);font-size:24px;color:var(--muted)}
+.qe-online{appearance:none;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;cursor:pointer;font:inherit;
+  background:#0E1726;color:#EAF2FF;border:1px solid #22304A;border-radius:var(--r);padding:16px 14px}
+.qe-online .k{color:#6EA4FF}
+.qe-ic{width:56px;height:56px;border-radius:14px;background:#16233A;display:grid;place-items:center}
+.qe-ic svg{fill:none;stroke:#6EA4FF;stroke-width:2.4;stroke-linecap:round}.qe-ic circle{fill:#6EA4FF;stroke:none}
+.qe-t{display:flex;flex-direction:column;gap:4px}.qe-t b{font-family:var(--display);font-size:22px;line-height:1.05}
+.qe-t>span:not(.qe-leds){color:#AFC0D8}
+.qe-leds{display:flex;gap:6px;margin-top:4px}.qe-leds i{width:9px;height:9px;border-radius:50%;background:#22304A}.qe-leds i.on{background:#6EA4FF;box-shadow:0 0 6px rgba(110,164,255,.6)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:118px;min-width:0}
+.tile b{font-family:var(--display);font-size:20px;line-height:1.08}
+.tile>span:not(.ti){font-size:13.5px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.ti{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.tile.dark{background:#0E1726;border-color:#22304A;color:#EAF2FF}.tile.dark>span:not(.ti){color:#AFC0D8}.tile.dark .ti{color:#6EA4FF}
+@media (max-width:340px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+.jgrp{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0}
+.jgrp>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:2px;position:relative;padding-right:44px}
+.jgrp>summary::-webkit-details-marker{display:none}
+.jgrp>summary::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:translateY(-70%) rotate(45deg)}
+.jgrp[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.jgrp>summary b{font-family:var(--display);font-size:19px}.jgrp>summary span{font-size:14px;color:var(--muted)}
+.jgrp>div{padding:0 10px 10px}
+/* les puces de choix : même taille choisies ou non, jamais collées */
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;line-height:1.2;border-width:1.5px}
+.chip.on,.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chips{gap:8px 8px}
+/* ma progression : rien ne dépasse sur un petit écran */
+.fd{grid-template-columns:minmax(0,1fr)}.seg3.fd-freq{grid-template-columns:repeat(4,minmax(0,1fr))}.seg3.fd-freq button{padding:9px 2px;font-size:14px}@media (max-width:380px){.seg3.fd-freq{grid-template-columns:repeat(2,minmax(0,1fr))}}.fd>*{min-width:0}.fd-lv,.fd-lv *{min-width:0;max-width:100%}.fd-sel select{max-width:100%}
+/* v29 : barre du haut du jeu : le nom de la rue se raccourcit (…) pour que « Vue » reste toujours à l'écran */
+#game .g-top{flex-wrap:nowrap;min-width:0}#game .g-top>*{flex:none}
+#game #gDist{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game #gVue{margin-left:auto}
 /* v28.5 : salle d'attente */
 .el-att{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-weight:600}
 .el-att i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(22,82,196,.45);animation:elatt 1.6s infinite}
@@ -3019,6 +3069,7 @@ function bindCommon(v){
   v.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>startQuiz(b.dataset.start)));
   v.querySelectorAll("[data-fiche]").forEach(b=>b.addEventListener("click",()=>go("f-"+b.dataset.fiche)));
   v.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+  v.querySelectorAll("[data-dom]").forEach(b=>b.addEventListener("click",()=>{ P.dom=b.dataset.dom; save(); render(true); }));
   v.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.read; if(P.read[id]) delete P.read[id]; else P.read[id]=Date.now(); save(); render(true); }));
 }
 
@@ -3051,29 +3102,30 @@ function fstate(f){
 }
 function dots(lv){ return `<span class="dots" aria-label="Niveau ${lv} sur 3">${[1,2,3].map(i=>`<i class="${i<=lv?"on":""}"></i>`).join("")}</span>`; }
 function legendHTML(){ return `<div class="legend">${fmk("{+autorisé}")} ${fmk("{-interdit}")} ${fmk("{!piège}")} ${fmk("{@article}")} ${fmk("{#chiffre, délai}")} ${fmk("-> étape suivante")}</div>`; }
-function flRow(f,no){ const s=fstate(f); return `<button class="fl" data-fiche="${f.id}"><span class="no">${no||esc(MOD[f.m].code)}</span><span><span class="tt">${esc(f.t)}</span><br><span class="sub">${s.miss?"⚠ question ratée : relis le niveau 1":LVN[s.lv]}</span></span>${dots(s.lv)}</button>`; }
+function flRow(f,no){ const s=fstate(f); return `<button class="fl${no?"":" nn"}" data-fiche="${f.id}">${no?`<span class="no">${no}</span>`:""}<span><span class="tt">${esc(f.t)}</span><br><span class="sub">${s.miss?"⚠ question ratée : relis le niveau 1":LVN[s.lv]}</span></span>${dots(s.lv)}</button>`; }
 function fichesHubHTML(){
   const done=DEBUT.filter(f=>fstate(f).lv>=2).length;
   const nextD=DEBUT.find(f=>fstate(f).lv<2);
   const lv3=FICHES.filter(f=>fstate(f).lv===3).length;
-  const byMod=MODULES.map(m=>[m,FICHES.filter(f=>f.m===m.id)]).filter(x=>x[1].length);
-  return `${segHTML("fiches")}<h1>Fiches</h1>
-  <p class="lead">Chaque notion en 3 niveaux : tu <b>comprends</b> en détail, tu <b>résumes</b>, puis tu ne retiens <b>qu'une ligne</b>. Le niveau 2 se débloque quand tu réussis le test de la fiche, le niveau 3 quand tu le réussis une deuxième fois.</p>
+  return `${segHTML("fiches")}
+  <p class="lead">Chaque notion en 3 niveaux : tu <b>comprends</b>, tu <b>résumes</b>, puis tu ne retiens <b>qu'une ligne</b>. Réussir le test d'une fiche débloque le niveau suivant.</p>
   <section class="card next stack" style="gap:8px">
-    <div class="eyebrow">Débuter · l'essentiel d'abord</div>
-    <h2 style="text-transform:none;font-size:24px">${DEBUT.length} notions indispensables, dans l'ordre</h2>
+    <div class="eyebrow">Pour commencer</div>
+    <h2 style="text-transform:none;font-size:24px">Débuter : ${DEBUT.length} notions indispensables, dans l'ordre</h2>
     <div class="goal" aria-hidden="true"><i style="width:${Math.round(100*done/DEBUT.length)}%"></i></div>
-    <div class="muted small">${done} / ${DEBUT.length} comprises</div>
+    <div class="muted small">${done} sur ${DEBUT.length} comprises</div>
     <button class="btn primary full" data-go="${nextD?"f-"+nextD.id:"f-debut"}"><span>${nextD?(done?"Continuer : ":"Commencer : ")+esc(nextD.t):"Revoir le parcours"}</span><span class="k">›</span></button>
     <button class="btn full" data-go="f-debut"><span>Voir tout le parcours</span><span class="k">${DEBUT.length}</span></button>
   </section>
-  <section class="card stack" style="gap:8px">
-    <div class="eyebrow">Le code couleur, toujours le même</div>${legendHTML()}
-  </section>
-  <button class="btn full" data-go="f-lignes"><span>Toutes les lignes à retenir (révision express)</span><span class="k">${lv3}/${FICHES.length}</span></button>
-  ${byMod.map(([m,fs])=>`<h2>${esc(m.t)}</h2><div class="stack" style="gap:8px">${fs.map(f=>flRow(f)).join("")}</div>`).join("")}
+  <h2 class="domh">Toutes les fiches<span>${FICHES.length} fiches, rangées par famille puis par leçon</span></h2>
+  ${domChips()}
+  ${byDom(m=>FICHES.some(f=>f.m===m.id),ms=>ms.map(m=>`<h3 class="modh">${esc(m.t)}</h3><div class="stack" style="gap:8px">${FICHES.filter(f=>f.m===m.id).map(f=>flRow(f)).join("")}</div>`).join(""))}
+  <h2 class="domh">Réviser vite<span>Quand les fiches sont lues</span></h2>
+  <button class="btn full" data-go="f-lignes"><span>Toutes les lignes à retenir</span><span class="k">${lv3}/${FICHES.length}</span></button>
+  <details class="card"><summary style="cursor:pointer;font-weight:650">Le code couleur des fiches</summary><div style="margin-top:8px">${legendHTML()}</div></details>
   <p class="muted small">Les numéros d'articles du code de procédure pénale changeront avec le nouveau code (prévu au 1er janvier 2029) : vérifie-les avant ton concours.</p>`;
 }
+
 function debutHTML(){
   return `<button class="back" data-go="fiches">‹ Toutes les fiches</button>
   <h1>Débuter</h1><p class="lead">Fais-les dans l'ordre : chaque notion s'appuie sur la précédente. Une notion est comprise quand tu as réussi ses questions.</p>
@@ -3150,10 +3202,23 @@ document.addEventListener("click",e=>{
   if(e.target.closest(".sh-bg,.sh-x")) closeSheet();
 });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); else if(e.key==="Enter" && document.activeElement && document.activeElement.classList.contains("gl")) document.activeElement.click(); });
-function segHTML(cur){ return `<div class="seg3" role="group" aria-label="Apprendre">${[["fiches","Fiches"],["lecons","Leçons"],["lexique","Lexique"]].map(([k,l])=>`<button data-go="${k}" aria-pressed="${k===cur}">${l}</button>`).join("")}</div>`; }
+/* v29 : 5 familles, les mêmes partout (Leçons, Fiches, Quiz) : on s'y retrouve d'un onglet à l'autre */
+const DOMS=[
+  {id:"concours",t:"Le concours",s:"Les épreuves, le rapport, le français, l'entretien, les tests",c:["concours","rapport","francais","oral","psy"]},
+  {id:"metier",t:"Le métier",s:"Statut, pouvoirs du maire, armement, déontologie",c:["statut","maire","armement","deonto"]},
+  {id:"penal",t:"Pénal et procédure",s:"Les infractions, la procédure, les situations de terrain",c:["penal","procedure","terrain"]},
+  {id:"route",t:"Route",s:"Le code de la route et ce que tu peux verbaliser",c:["route","verbal"]},
+  {id:"instit",t:"Institutions et Nice",s:"La République, les collectivités, la sécurité, Nice",c:["instit","collect","securite","nice"]}];
+function curDom(){ return DOMS.some(d=>d.id===P.dom)?P.dom:"tout"; }
+function domChips(){ const c=curDom(); return `<div class="doms" role="group" aria-label="Choisir une famille">${[["tout","Tout"],...DOMS.map(d=>[d.id,d.t])].map(([k,l])=>`<button type="button" data-dom="${k}" aria-pressed="${k===c}">${esc(l)}</button>`).join("")}</div>`; }
+/* fn(modules de la famille) → contenu ; les familles vides sont sautées */
+function byDom(keep,fn){ const c=curDom(); return DOMS.filter(d=>c==="tout"||d.id===c).map(d=>{ const ms=d.c.map(id=>MOD[id]).filter(m=>m&&keep(m)); return ms.length?`<h2 class="domh">${esc(d.t)}<span>${esc(d.s)}</span></h2>${fn(ms)}`:""; }).join(""); }
+function segHTML(cur){ const T=[["fiches","Fiches","l'essentiel"],["lecons","Leçons","le cours complet"],["lexique","Lexique","les mots du métier"]];
+  return `<h1 class="aph">Apprendre</h1><div class="seg3 apt" role="tablist" aria-label="Apprendre">${T.map(([k,l,d])=>`<button role="tab" data-go="${k}" aria-selected="${k===cur}" aria-pressed="${k===cur}"><b>${l}</b><span>${d}</span></button>`).join("")}</div>`; }
+
 function lexiqueHTML(){
   const L=LEX.slice().sort((p,q)=>p.t.localeCompare(q.t,"fr"));
-  return `${segHTML("lexique")}<h1>Lexique</h1>
+  return `${segHTML("lexique")}
   <p class="lead">${LEX.length} mots du concours expliqués simplement. Dans les leçons, les fiches et les quiz, touche un mot souligné en pointillés pour voir sa définition.</p>
   <input id="lexQ" type="search" placeholder="Chercher un mot…" aria-label="Chercher un mot">
   <div class="stack" style="gap:8px">${L.map(x=>`<div class="card lexi" data-k="${esc(norm(x.t+" "+(x.n||"")))}" style="padding:12px 14px"><b>${esc(x.t)}</b>${x.n?` <span class="muted">· ${esc(x.n)}</span>`:""}<div class="small" style="margin-top:4px">${esc(x.d)}</div></div>`).join("")}</div>`;
@@ -3170,17 +3235,60 @@ function jeuHTML(){
   const cur=(j.cur&&j.cur.v===1&&j.cur.k===(j.day||0)&&j.cur.pl)?j.cur:null, dayN=(j.day||0)+1, log=Array.isArray(j.log)?j.log:[];
   const gq=(j.qm>=0&&j.qm<=3)?j.qm:-1, GQN=["Léger","Moyen","Élevé","Max"];
   const jc=(j.jcur&&j.jcur.v===2&&j.jcur.d)?j.jcur.d:null, jh=Array.isArray(j.jh)?j.jh:[], JSH={matin:"Matin",jour:"Journée",am:"Après-midi",soir:"Soir",nuit:"Nuit"}, JPH={home:"chez toi",commute:"en route vers le poste",poste:"au poste",patrol:"en patrouille",retour:"retour au poste",fin:"fin de service",rentre:"retour chez toi"};
-  return `<h1>Patrouille</h1>
+return `<h1>Patrouille</h1>
+  <p class="lead" style="margin-top:-4px">Joue un policier municipal dans le vrai Nice : chaque réponse en intervention compte pour ton concours.</p>
   ${ok&&typeof NICE!=="undefined"?`<section class="card next stack" id="jourCard" style="gap:10px">
     <div class="eyebrow">Secteur Gare – Jean-Médecin – Masséna – Garibaldi</div>
     <h2 style="text-transform:none;font-size:26px">Ma patrouille</h2>
-    <p class="lead" style="margin:0">Une carte plus petite, refaite au plus près du réel : la gare de Nice-Ville et l'avenue Thiers, toute l'avenue Jean-Médecin et ses rues parallèles, la place Masséna, le boulevard Jean-Jaurès et la coulée verte, jusqu'à la place Garibaldi. Tu prends ton service au local de la rue d'Alsace-Lorraine, puis tu patrouilles à pied, à VTT ou en voiture. Le rythme est fait pour le concours : beaucoup d'interpellations, des passants qui viennent te chercher, et à chaque intervention ce qu'il faut savoir le jour de l'épreuve.</p>
+    <p class="lead" style="margin:0">Le secteur de la gare à la place Garibaldi, refait au plus près du réel. Tu prends ton service au local de la rue d'Alsace-Lorraine, puis tu patrouilles à pied, à VTT ou en voiture, avec beaucoup d'interpellations, comme à l'épreuve.</p>
     <button class="btn primary full" data-gmode="jour"><span>${jc?`Reprendre ma journée<br><span class="small" style="font-weight:500;opacity:.88">Jour ${jc.k+1} · ${esc(JSH[jc.shk]||"")} · ${esc(JPH[jc.ph]||"")} · il est ${hmJ(jc.t)} · sauvegardée</span>`:`Commencer une journée<br><span class="small" style="font-weight:500;opacity:.88">Matin, journée, après-midi, soir ou nuit · à toi de choisir</span>`}</span><span class="k">›</span></button>
     ${jh.length?`<div class="stack" style="gap:5px">${jh.slice(-5).reverse().map(e=>`<div class="row small" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span>Jour ${e.k+1} · ${esc(JSH[e.sh]||"")} · ${e.i} interv.</span><b style="white-space:nowrap">connaissances ${e.kn===null?"—":e.kn+" %"} · pratique ${e.pr===null?"—":e.pr+" %"}</b></div>`).join("")}</div>`:""}
     <div class="small" style="border-left:3px solid var(--gitane);padding-left:10px">Formation pendant le service : le chef au briefing, le poste à la radio et ton équipier dans les moments calmes te posent des questions tirées de tes leçons. Jamais en conduisant, à vélo, pendant une urgence ou une intervention. <button class="back" data-go="progression" style="padding:2px 0">Ma progression ›</button></div>
     <div class="muted small">Inventé pour le jeu : l'intérieur du local, les noms, les indicatifs « Azur », les véhicules, les événements du briefing et les horaires. Les questions viennent de tes leçons et de tes quiz.</div>
   </section>`:""}
-  <details class="card"><summary style="cursor:pointer;font-weight:650">Ancienne carte simplifiée (toute la ville, en petit)</summary><section class="stack" style="gap:10px;margin-top:10px">
+  ${ok&&typeof NICE!=="undefined"?`<section class="card stack" id="reelCard" style="gap:10px">
+    <div class="eyebrow">Sans horaire, sans prise de service</div>
+    <h2 style="text-transform:none;font-size:22px">Balade dans le secteur</h2>
+    <p class="small" style="margin:0">Les mêmes rues, à la vraie échelle, sans planning : le central t'appelle souvent, des passants t'interpellent, et tu changes de vue avec le bouton « Vue » en haut de l'écran : <b>rue</b>, <b>d'en haut</b>, et <b>cabine du tram</b> quand tu es monté dans une rame (le tram s'arrête au bord du secteur : tu descends à Gare Thiers ou à Garibaldi). La carte (touche la mini-carte) passe du plan à la <b>photo aérienne</b>.</p>
+    <div class="muted small">Choisis d'où tu pars :</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${NICE.sp.map((s,i)=>`<button type="button" class="btn" data-rs="${i}" style="padding:9px 12px;font-size:14px;min-height:0">${esc(s[0])}</button>`).join("")}</div>
+    <div class="muted small"><b>Ce qui est vrai</b> : le plan (rues, places, immeubles), le relief, les arbres de la ville un par un, la ligne 1 du tramway et ses arrêts, les sens uniques, les commerces (nom et type déclarés à l'INSEE, à leur adresse). <b>Ce qui ne l'est pas encore</b> : la plupart des façades (un style niçois général), les logos des enseignes, la ligne 2 du tramway, les toits de la gare. Zone : la gare de Nice-Ville et l'avenue Thiers, l'avenue Jean-Médecin et ses rues parallèles, la place Masséna, le boulevard Jean-Jaurès et la coulée verte, jusqu'à la place Garibaldi.</div>
+  </section>`:""}
+  ${log.length?`<section class="card small"><b>Carnet de service</b> <span class="muted">· ${log.length} journée${log.length>1?"s":""} terminée${log.length>1?"s":""}</span>
+    <div class="stack" style="gap:5px;margin-top:8px">${log.slice(-8).reverse().map(e=>`<div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span>Jour ${e.k+1} · ${SHN[e.sh]||"service"} · ${esc(thT(e.th))}</span><b style="white-space:nowrap">${e.i} interv. · ${fr(e.n)}/20${e.g?" ⚠":""}</b></div>`).join("")}</div></section>`:""}
+  <details class="jgrp"><summary><b>Comment jouer</b><span>Commandes, missions, cas pièges</span></summary><div class="stack" style="gap:10px">
+  <section class="card small">
+    <ul style="margin:6px 0 0;padding-left:18px"><li>Pose ton pouce sur l'écran et glisse pour marcher (au clavier : flèches). Suis la <b>flèche bleue</b>.</li><li><b>Chaque jour est différent</b> : une consigne, un secteur, un équipage. Trois vacations au choix : matin, après-midi, nuit. Tu peux enchaîner les journées sans limite.</li><li><b>Sauvegarde automatique</b> : quitte quand tu veux (la croix, puis « Sauvegarder et quitter »). Tu reprendras ta journée là où tu t'es arrêté.</li><li><b>Missions du central</b> : va jusqu'au signal lumineux. <b>Tes initiatives</b> : aucun signal ; si un comportement t'intrigue, approche-toi et touche « Observer de plus près ».</li><li><b>Cas pièges</b> : parfois, il n'y a <b>aucune infraction</b>, ou bien on te pousse à faire ce que tu n'as pas le droit de faire (ouvrir un coffre, entrer chez quelqu'un, fouiller un sac). À toi de rester dans tes pouvoirs.</li><li>Une <b class="r">faute grave</b> (contrôle d'identité, fouille, garde à vue, usage de l'arme…) coûte des points.</li></ul>
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:650">Tout le détail</summary>
+    <ul style="margin:6px 0 0;padding-left:18px"><li><b>La journée</b> (Ma patrouille) : ton planning, puis la prise de service au local de la rue d'Alsace-Lorraine (accueil, vestiaires, armurerie, matériel, briefing du chef de poste). Au parking, tu contrôles ton VTT ou ton véhicule, puis tu patrouilles sur le secteur. Tu reviens au local pour la fin de service.</li><li><b>Moments calmes, moments chargés</b> : quand le secteur est calme, rien ne passe par la radio : c'est à toi d'ouvrir l'œil. Quand le central annonce des appels, les missions s'enchaînent.</li><li><b>Ça peut dégénérer</b> : certaines interventions tournent mal (outrage, rébellion, attroupement). Garde ton sang-froid.</li><li><b>Passants</b> : un losange bleu au-dessus d'une personne signifie qu'elle veut te parler.</li><li><b>Collègues</b> : tu croises d'autres équipages et des ASVP. Approche-toi et touche « Saluer les collègues » : ils te donnent parfois un renseignement.</li><li><b>Ton équipe</b> : tes équipiers te suivent tout seuls. Avant d'agir, chacun prend sa place : toi à l'interpellation, un équipier à la protection, l'autre à la liaison (le P.L.I.).</li><li><b>Carte</b> : touche la mini-carte pour voir tout le secteur et ta destination.</li><li><b>Pause</b> : au milieu de la vacation, un équipier te fait réviser un point du concours.</li></ul></details>
+  </section>
+  </div></details>
+  <details class="jgrp"><summary><b>Réglages du jeu</b><span>Graphismes, tenue, son et voix, test du téléphone</span></summary><div class="stack" style="gap:10px">
+  ${ok?`<section class="card small" id="gfxCard"><b>Graphismes</b> <span class="muted" id="gfxNow">${gq<0?"· réglage automatique":"· réglage fixé par toi"}</span>
+    <div class="seg" style="display:flex;width:100%;margin:8px 0">${[-1,0,1,2,3].map(v=>`<button type="button" data-gq="${v}" aria-pressed="${v===gq}" style="flex:1;padding:9px 2px;font-size:14px">${v<0?"Auto":GQN[v]}</button>`).join("")}</div>
+    <div class="muted"><b>Auto</b> : le jeu regarde la puce graphique de ton téléphone, choisit un niveau, puis monte ou descend tout seul selon la fluidité.${j.q>=0&&j.q<=3?` La dernière fois, il tournait en « ${GQN[j.q].toLowerCase()} ».`:""} <b>Moyen</b> : feuillage découpé, pluie en 3D. <b>Élevé</b> : ombres, matières avec du grain, reflets du soleil, sol mouillé qui brille, halo des lumières. <b>Max</b> : relief des dalles et des murs, ombres plus douces, creux assombris. Si ça saccade ou si le téléphone chauffe, reviens sur Auto. Tout est fabriqué par du code, sans aucune image : ce ne sera jamais le rendu d'un gros jeu installé.</div></section>`:""}
+  ${ok?`<section class="card small" id="uniCard"><b>Tenue du policier municipal</b> <span class="muted">· arrêté du 5 mai 2014</span>
+    <div class="seg" style="display:flex;width:100%;margin:8px 0 6px">${[[0,"Selon la saison"],[1,"Été"],[2,"Hiver"]].map(v=>`<button type="button" data-un="${v[0]}" aria-pressed="${(j.un||0)===v[0]}" style="flex:1;padding:9px 2px;font-size:14px">${v[1]}</button>`).join("")}</div>
+    <div class="seg" style="display:flex;width:100%;margin:0 0 8px">${[[1,"Avec le gilet pare-balles"],[0,"Sans le gilet"]].map(v=>`<button type="button" data-gv="${v[0]}" aria-pressed="${(j.gv===0?0:1)===v[0]}" style="flex:1;padding:9px 2px;font-size:14px">${v[1]}</button>`).join("")}</div>
+    <div class="muted">La tenue suit le texte national, qui s'impose à Nice : bleu foncé, trois bandes bleu gitane autour de la poitrine, « POLICE MUNICIPALE » en blanc devant (côté droit) et dans le dos, passepoil bleu gitane au pantalon, écusson en haut de la manche gauche, casquette souple. <b>Été</b> : polo à manches courtes. <b>Hiver</b> : blouson, avec la bande grise réfléchissante. Le <b>gilet</b> porte l'inscription dans le dos (article 19). Ce que je n'ai pas pu vérifier sur photo : le dessin de l'écusson de Nice, le modèle exact du gilet et l'équipement porté à Nice. La tenue des ASVP du jeu n'est pas vérifiée non plus. Envoie-moi des photos et je corrigerai.</div></section>`:""}
+  ${ok?`<section class="card small" id="sndCard"><b>Son et voix</b> <span class="muted" id="voxNow"></span>
+    <div style="margin:8px 0"><button type="button" class="btn" id="voxTest" style="width:100%"><span>Tester la voix de la radio</span><span class="k">›</span></button></div>
+    <div class="muted">La radio, le poste, les collègues et les passants parlent avec des <b>voix enregistrées à l'avance</b> (voix de synthèse : aucune n'est celle d'une vraie personne), livrées avec l'appli. Une phrase sans voix enregistrée s'affiche seulement à l'écran. Le son se coupe et se remet avec le haut-parleur, en haut de l'écran. L'<b>ambiance</b> (ville, mer, voitures, tramway, mouettes, pas) est fabriquée par du code : ce ne sont pas des enregistrements de Nice. Pour de vrais sons, enregistre vingt secondes avenue Jean-Médecin, sur la Promenade et place Garibaldi, et envoie-les-moi : je pourrai les mettre dans le jeu.</div></section>`:""}
+  ${ok&&typeof NICE!=="undefined"?`<section class="card small stack" id="benchCard" style="gap:8px"><b>Tester mon téléphone</b>
+    <div class="muted">Environ 3 minutes : chargement, fluidité en Léger, Moyen et Élevé avec et sans pluie, endurance de 60 s (chauffe), mémoire, voix et sons. Rien n'est envoyé : à la fin, un compte rendu s'affiche, tu le copies et tu le colles dans la conversation avec Claude. Garde le téléphone en main, écran allumé.</div>
+    <button class="btn full" data-gmode="bench">Lancer le test du téléphone</button>
+    ${j.bench&&j.bench.r?`<details><summary class="small">Dernier compte rendu (${new Date(j.bench.t).toLocaleDateString("fr-FR")})</summary><pre style="white-space:pre-wrap;font-size:11px;margin:6px 0 0">${esc(j.bench.r)}</pre></details>`:""}</section>`:""}
+  </div></details>
+  <details class="jgrp"><summary><b>Ce que tu travailles, ce qui est vrai</b><span>La radio, le rythme, la ville, ce qui est inventé</span></summary><div class="stack" style="gap:10px">
+  <section class="card small"><b>Ce que tu travailles :</b> ${real.length} situations du métier, ${pieges} cas sans infraction (souvent des pièges), ${cts} contacts avec le public (renseigner, orienter, rassurer), le placement de l'équipe en intervention, et la routine de prise et de fin de service (tenue, arme, caméra-piéton, écrits). Chaque intervention suit l'ordre du rapport : constater, qualifier, agir dans tes pouvoirs, rendre compte. Les personnages sont tirés au hasard : tu juges un <b>comportement</b>, jamais une apparence, comme l'exige le code de déontologie.</section>
+  <section class="card small"><b>La radio, comme en service.</b> Tu es « Azur 12 ». Le central propose les missions à toutes les patrouilles : tu annonces ton délai, et il envoie l'équipage le mieux placé (parfois toi, parfois un autre). Tu entends les autres équipages, qui épellent les noms et les plaques avec l'alphabet radio (Alpha, Bravo, Charlie…). Les indicatifs (« Azur ») sont inventés exprès : le jeu ne reproduit aucun indicatif ni aucune fréquence réels. À l'armurerie, c'est toi qui fais les gestes : prendre ton arme, canon vers le tube à sable, contrôler la chambre, approvisionner, mettre à l'étui, signer le registre. C'est une simulation simplifiée : les vrais gestes s'apprennent avec le moniteur, pendant la formation préalable à l'armement.</section>
+  <section class="card small"><b>Un rythme pour le concours.</b> Dans le secteur Jean-Médecin, les interventions s'enchaînent : de courts moments calmes, beaucoup de moments chargés. Le plus souvent, c'est toi qui vois la situation, ou un passant qui vient te chercher. Le poste te demande si tu es disponible ; le CSU te signale ce que montrent ses caméras (et seulement ça) ; tu remarques toi-même des comportements, qui se révèlent parfois tout à fait normaux ; des gens t'interpellent (« Au voleur ! », un vol à la tire au tram, un homme qui titube sur les rails…), et tu peux parler à presque tous les passants. Cinq interventions nouvelles portent sur l'interpellation : quand appréhender (article 73 du code de procédure pénale), quand surtout ne pas le faire, et comment rendre compte à l'officier de police judiciaire. Les commerces équipés d'un boîtier d'alerte sont des triangles orange sur la carte. Chaque intervention se joue en plusieurs étapes, avec des personnes dont l'attitude change selon ta façon de leur parler ; puis tu passes ton bilan radio, tu tries ton compte rendu (fait constaté, déclaration, supposition) et tu lis un débriefing sur neuf critères, avec les articles de loi. Le droit appliqué est celui en vigueur le 13 novembre 2026.</section>
+  <section class="card small"><b>Comme dans la vraie vie, tout n'arrive pas aussi souvent.</b> Chaque jour, un tirage au sort décide de ce qui peut se passer : les situations <b>courantes</b> reviennent presque tous les jours (stationnement, propreté, renseignements) ; les <b>occasionnelles</b> environ un jour sur deux (ivresse, alcool sur la voie publique, rixe le soir) ; les <b>rares</b> environ une fois par mois de service chacune (vol à l'arraché, colis suspect, fuite de gaz, arrêt cardiaque) ; l'<b>exceptionnelle</b>, celle où il faut sortir son arme, environ une fois par an de service. Ces fréquences sont mes estimations : il n'existe pas de statistique officielle par type d'intervention. Une seule vient de toi : l'enfant perdu, deux fois en cinq mois. Une même intervention ne revient plus deux fois de suite au même endroit, et ce que tu as traité hier passe après le reste.</section>
+  <section class="card small"><b>Une ville habitée.</b> Les passants sortent d'un catalogue : habitants, touristes, employés pressés, étudiants, personnes âgées, joggeurs, voyageurs près de la gare, agents de propreté, cyclistes et livreurs sur la piste de la Promenade, agents de sécurité devant les grands magasins et la bijouterie. Chacun a son âge, sa taille, sa corpulence, son visage, sa coiffure, ses vêtements et ses accessoires. Les tenues suivent la <b>saison réelle</b> (aujourd'hui : ${["l'été","la demi-saison","l'hiver"][(m=>m>=5&&m<=8?0:(m===3||m===4||m===9)?1:2)(new Date().getMonth())]}), et la foule change avec l'heure et la pluie. Ils te suivent du regard quand tu passes, discutent en petits groupes, attendent le tramway face aux voies, s'arrêtent pour une photo ou un message, et les cyclistes sonnent si tu es sur la piste. Ce sont des personnages fabriqués par du code, pas des modèles d'artiste : de près, ils restent stylisés.</section>
+  <section class="card small"><b>Du son, des boutiques, une vraie pause.</b> Si le son de l'appli est activé (le bouton en haut), la radio parle en français, et tu entends la ville : les pas, la pluie, la cloche du tramway. Avenue Jean-Médecin, six boutiques ont une porte : approche-toi et entre saluer le commerçant. Quatre d'entre elles ont un boîtier d'alerte relié au centre de supervision urbain, comme en vrai à Nice : s'il est déclenché, le central t'envoie. À mi-vacation, tu demandes ta pause au central (vingt minutes) : il peut te la repousser s'il y a trop d'appels.</section>
+  <section class="card small"><b>À savoir :</b> ici, tu joues un <b>policier municipal</b>, pas un ASVP : c'est fait pour te familiariser avec ses pouvoirs avant de lire les leçons. <b>Ma patrouille</b> et la <b>balade</b> sont à la vraie échelle (1 m dans le jeu = 1 m en vrai), sur le plan de l'IGN ; le local du 7 rue d'Alsace-Lorraine est placé d'après la Base Adresse Nationale et une vidéo Street View de juillet 2025 ; son intérieur est imaginé. L'<b>ancienne carte simplifiée</b>, elle, est environ 3 fois plus petite qu'en vrai et ses immeubles ne sont pas copiés un par un. Le rendu s'adapte à ton téléphone : halo des lumières, reflets, pluie et ombres se coupent tout seuls si l'image saccade. Le 5/7, place du Général-de-Gaulle, ce sont les bureaux. Les règles sur l'arme viennent du code de la sécurité intérieure ; les gestes à l'armurerie (tube à sable, ordre de mise en sécurité) viennent de règlements intérieurs de services de police municipale : ton futur service aura le sien, et c'est lui qui fera foi. Les horaires des vacations, les consignes du jour et les arrêtés municipaux cités dans le jeu sont des exemples.</section>
+  </div></details>
+  <details class="jgrp"><summary><b>Ancienne carte simplifiée</b><span>Toute la ville, en petit, pour découvrir le métier</span></summary><section class="stack" style="gap:10px;padding:0 16px 14px">
     <div class="eyebrow">Ancienne carte simplifiée, pour découvrir le métier</div>
     <h2 style="text-transform:none;font-size:26px">Une journée de service à Nice</h2>
     <p class="lead">Tu joues un policier municipal affecté au poste du 22 rue Trachel. Tu sors de chez toi, tu prends ton service (vestiaire, armurerie, consignes du jour), puis tu patrouilles avec ton équipage. Chaque jour est différent : la consigne, le secteur, l'équipage, les situations. À chaque réponse, juste ou fausse, on t'explique pourquoi.</p>
@@ -3189,42 +3297,7 @@ function jeuHTML(){
     <button class="btn full" data-gmode="nord"><span>Patrouille courte, secteur nord, de nuit<br><span class="muted small" style="font-weight:500">Jean-Médecin, gare, Trachel, Libération</span></span>${K(4)}</button>`:`<p class="small r" style="margin:0">Ton appareil ne permet pas d'afficher la 3D (WebGL indisponible).</p>`}
     ${j.n?`<div class="muted small">Meilleure note : <b>${fr(j.best||0)}/20</b> · ${j.n} patrouille${j.n>1?"s":""} · ${done}/${real.length} situations réussies sans faute</div>`:""}
   </section></details>
-  ${ok&&typeof NICE!=="undefined"?`<section class="card stack" id="reelCard" style="gap:10px">
-    <div class="eyebrow">Sans horaire, sans prise de service</div>
-    <h2 style="text-transform:none;font-size:22px">Balade dans le secteur</h2>
-    <p class="small" style="margin:0">Les mêmes rues, à la vraie échelle, sans planning : le central t'appelle souvent, des passants t'interpellent, et tu changes de vue avec le bouton « Vue » en haut de l'écran : <b>rue</b>, <b>d'en haut</b>, et <b>cabine du tram</b> quand tu es monté dans une rame (le tram s'arrête au bord du secteur : tu descends à Gare Thiers ou à Garibaldi). La carte (touche la mini-carte) passe du plan à la <b>photo aérienne</b>.</p>
-    <div class="muted small">Choisis d'où tu pars :</div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px">${NICE.sp.map((s,i)=>`<button type="button" class="btn" data-rs="${i}" style="padding:9px 12px;font-size:14px;min-height:0">${esc(s[0])}</button>`).join("")}</div>
-    <div class="muted small"><b>Ce qui est vrai</b> : le plan (rues, places, immeubles), le relief, les arbres de la ville un par un, la ligne 1 du tramway et ses arrêts, les sens uniques, les commerces (nom et type déclarés à l'INSEE, à leur adresse). <b>Ce qui ne l'est pas encore</b> : la plupart des façades (un style niçois général), les logos des enseignes, l'accès à la plage, la ligne 2 du tramway, la prise de service au poste. Zone : de la mer au Ray, de l'ouest de Gambetta au port et à Cimiez.</div>
-  </section>`:""}
-  ${ok?`<section class="card small" id="gfxCard"><b>Graphismes</b> <span class="muted" id="gfxNow">${gq<0?"· réglage automatique":"· réglage fixé par toi"}</span>
-    <div class="seg" style="display:flex;width:100%;margin:8px 0">${[-1,0,1,2,3].map(v=>`<button type="button" data-gq="${v}" aria-pressed="${v===gq}" style="flex:1;padding:9px 2px;font-size:14px">${v<0?"Auto":GQN[v]}</button>`).join("")}</div>
-    <div class="muted"><b>Auto</b> : le jeu regarde la puce graphique de ton téléphone, choisit un niveau, puis monte ou descend tout seul selon la fluidité.${j.q>=0&&j.q<=3?` La dernière fois, il tournait en « ${GQN[j.q].toLowerCase()} ».`:""} <b>Moyen</b> : feuillage découpé, pluie en 3D. <b>Élevé</b> : ombres, matières avec du grain, reflets du soleil, sol mouillé qui brille, halo des lumières. <b>Max</b> : relief des dalles et des murs, ombres plus douces, creux assombris. Si ça saccade ou si le téléphone chauffe, reviens sur Auto. Tout est fabriqué par du code, sans aucune image : ce ne sera jamais le rendu d'un gros jeu installé.</div></section>`:""}
-  ${ok&&typeof NICE!=="undefined"?`<section class="card small stack" id="benchCard" style="gap:8px"><b>Tester mon téléphone</b>
-    <div class="muted">Environ 3 minutes : chargement, fluidité en Léger, Moyen et Élevé avec et sans pluie, endurance de 60 s (chauffe), mémoire, voix et sons. Rien n'est envoyé : à la fin, un compte rendu s'affiche, tu le copies et tu le colles dans la conversation avec Claude. Garde le téléphone en main, écran allumé.</div>
-    <button class="btn full" data-gmode="bench">Lancer le test du téléphone</button>
-    ${j.bench&&j.bench.r?`<details><summary class="small">Dernier compte rendu (${new Date(j.bench.t).toLocaleDateString("fr-FR")})</summary><pre style="white-space:pre-wrap;font-size:11px;margin:6px 0 0">${esc(j.bench.r)}</pre></details>`:""}</section>`:""}
-  ${ok?`<section class="card small" id="uniCard"><b>Tenue du policier municipal</b> <span class="muted">· arrêté du 5 mai 2014</span>
-    <div class="seg" style="display:flex;width:100%;margin:8px 0 6px">${[[0,"Selon la saison"],[1,"Été"],[2,"Hiver"]].map(v=>`<button type="button" data-un="${v[0]}" aria-pressed="${(j.un||0)===v[0]}" style="flex:1;padding:9px 2px;font-size:14px">${v[1]}</button>`).join("")}</div>
-    <div class="seg" style="display:flex;width:100%;margin:0 0 8px">${[[1,"Avec le gilet pare-balles"],[0,"Sans le gilet"]].map(v=>`<button type="button" data-gv="${v[0]}" aria-pressed="${(j.gv===0?0:1)===v[0]}" style="flex:1;padding:9px 2px;font-size:14px">${v[1]}</button>`).join("")}</div>
-    <div class="muted">La tenue suit le texte national, qui s'impose à Nice : bleu foncé, trois bandes bleu gitane autour de la poitrine, « POLICE MUNICIPALE » en blanc devant (côté droit) et dans le dos, passepoil bleu gitane au pantalon, écusson en haut de la manche gauche, casquette souple. <b>Été</b> : polo à manches courtes. <b>Hiver</b> : blouson, avec la bande grise réfléchissante. Le <b>gilet</b> porte l'inscription dans le dos (article 19). Ce que je n'ai pas pu vérifier sur photo : le dessin de l'écusson de Nice, le modèle exact du gilet et l'équipement porté à Nice. La tenue des ASVP du jeu n'est pas vérifiée non plus. Envoie-moi des photos et je corrigerai.</div></section>`:""}
-  ${ok?`<section class="card small" id="sndCard"><b>Son et voix</b> <span class="muted" id="voxNow"></span>
-    <div style="margin:8px 0"><button type="button" class="btn" id="voxTest" style="width:100%"><span>Tester la voix de la radio</span><span class="k">›</span></button></div>
-    <div class="muted">La radio et les collègues parlent avec la <b>voix française de ton téléphone</b>. Touche « Tester » : si tu n'entends rien, c'est que cette appli ne donne pas accès à la voix sur ton téléphone ; essaie alors d'ouvrir claude.ai dans le navigateur Chrome. L'<b>ambiance</b> (ville, mer, voitures, tramway, mouettes, pas) est fabriquée par du code : ce ne sont pas des enregistrements de Nice. Pour de vrais sons, enregistre vingt secondes avenue Jean-Médecin, sur la Promenade et place Garibaldi, et envoie-les-moi : je pourrai les mettre dans le jeu.</div></section>`:""}
-  ${log.length?`<section class="card small"><b>Carnet de service</b> <span class="muted">· ${log.length} journée${log.length>1?"s":""} terminée${log.length>1?"s":""}</span>
-    <div class="stack" style="gap:5px;margin-top:8px">${log.slice(-8).reverse().map(e=>`<div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span>Jour ${e.k+1} · ${SHN[e.sh]||"service"} · ${esc(thT(e.th))}</span><b style="white-space:nowrap">${e.i} interv. · ${fr(e.n)}/20${e.g?" ⚠":""}</b></div>`).join("")}</div></section>`:""}
-  <section class="card small"><b>Comment jouer</b>
-    <ul style="margin:6px 0 0;padding-left:18px"><li>Pose ton pouce sur l'écran et glisse pour marcher (au clavier : flèches). Suis la <b>flèche bleue</b>.</li><li><b>Chaque jour est différent</b> : une consigne, un secteur, un équipage. Trois vacations au choix : matin, après-midi, nuit. Tu peux enchaîner les journées sans limite.</li><li><b>Sauvegarde automatique</b> : quitte quand tu veux (la croix, puis « Sauvegarder et quitter »). Tu reprendras ta journée là où tu t'es arrêté.</li><li><b>Missions du central</b> : va jusqu'au signal lumineux. <b>Tes initiatives</b> : aucun signal ; si un comportement t'intrigue, approche-toi et touche « Observer de plus près ».</li><li><b>Cas pièges</b> : parfois, il n'y a <b>aucune infraction</b>, ou bien on te pousse à faire ce que tu n'as pas le droit de faire (ouvrir un coffre, entrer chez quelqu'un, fouiller un sac). À toi de rester dans tes pouvoirs.</li><li>Une <b class="r">faute grave</b> (contrôle d'identité, fouille, garde à vue, usage de l'arme…) coûte des points.</li></ul>
-    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:650">Tout le détail</summary>
-    <ul style="margin:6px 0 0;padding-left:18px"><li><b>La journée</b> : tu pars de chez toi et tu rejoins le poste, 22 rue Trachel. Vestiaire, armurerie, puis les consignes du chef de poste. Si le secteur est loin, un véhicule vous dépose. Tu reviens au poste pour terminer : arme réintégrée, écrits. Dès le deuxième jour, tu peux passer la routine.</li><li><b>Moments calmes, moments chargés</b> : quand le secteur est calme, rien ne passe par la radio : c'est à toi d'ouvrir l'œil. Quand le central annonce des appels, les missions s'enchaînent.</li><li><b>Ça peut dégénérer</b> : certaines interventions tournent mal (outrage, rébellion, attroupement). Garde ton sang-froid.</li><li><b>Passants</b> : un losange bleu au-dessus d'une personne signifie qu'elle veut te parler.</li><li><b>Collègues</b> : tu croises d'autres équipages et des ASVP. Approche-toi et touche « Saluer les collègues » : ils te donnent parfois un renseignement.</li><li><b>Ton équipe</b> : tes équipiers te suivent tout seuls. Avant d'agir, chacun prend sa place : toi à l'interpellation, un équipier à la protection, l'autre à la liaison (le P.L.I.).</li><li><b>Carte</b> : touche la mini-carte ou le nom de la rue pour voir toute la ville. De là, tu peux aussi rentrer au poste avec le véhicule de service.</li><li><b>Pause</b> : au milieu de la vacation, un équipier te fait réviser un point du concours.</li></ul></details>
-  </section>
-  <section class="card small"><b>Ce que tu travailles :</b> ${real.length} situations du métier, ${pieges} cas sans infraction (souvent des pièges), ${cts} contacts avec le public (renseigner, orienter, rassurer), le placement de l'équipe en intervention, et la routine de prise et de fin de service (tenue, arme, caméra-piéton, écrits). Chaque intervention suit l'ordre du rapport : constater, qualifier, agir dans tes pouvoirs, rendre compte. Les personnages sont tirés au hasard : tu juges un <b>comportement</b>, jamais une apparence, comme l'exige le code de déontologie.</section>
-  <section class="card small"><b>Comme dans la vraie vie, tout n'arrive pas aussi souvent.</b> Chaque jour, un tirage au sort décide de ce qui peut se passer : les situations <b>courantes</b> reviennent presque tous les jours (stationnement, propreté, renseignements) ; les <b>occasionnelles</b> environ un jour sur deux (ivresse, alcool sur la voie publique, rixe le soir) ; les <b>rares</b> environ une fois par mois de service chacune (vol à l'arraché, colis suspect, fuite de gaz, arrêt cardiaque) ; l'<b>exceptionnelle</b>, celle où il faut sortir son arme, environ une fois par an de service. Ces fréquences sont mes estimations : il n'existe pas de statistique officielle par type d'intervention. Une seule vient de toi : l'enfant perdu, deux fois en cinq mois. Une même intervention ne revient plus deux fois de suite au même endroit, et ce que tu as traité hier passe après le reste.</section>
-  <section class="card small"><b>Une ville habitée.</b> Les passants sortent d'un catalogue : habitants, touristes, employés pressés, étudiants, personnes âgées, joggeurs, voyageurs près de la gare, agents de propreté, cyclistes et livreurs sur la piste de la Promenade, agents de sécurité devant les grands magasins et la bijouterie. Chacun a son âge, sa taille, sa corpulence, son visage, sa coiffure, ses vêtements et ses accessoires. Les tenues suivent la <b>saison réelle</b> (aujourd'hui : ${["l'été","la demi-saison","l'hiver"][(m=>m>=5&&m<=8?0:(m===3||m===4||m===9)?1:2)(new Date().getMonth())]}), et la foule change avec l'heure et la pluie. Ils te suivent du regard quand tu passes, discutent en petits groupes, attendent le tramway face aux voies, s'arrêtent pour une photo ou un message, et les cyclistes sonnent si tu es sur la piste. Ce sont des personnages fabriqués par du code, pas des modèles d'artiste : de près, ils restent stylisés.</section>
-  <section class="card small"><b>Du son, des boutiques, une vraie pause.</b> Si le son de l'appli est activé (le bouton en haut), la radio parle en français avec la voix de ton téléphone, et tu entends la ville : les pas, la pluie, la cloche du tramway. Avenue Jean-Médecin, six boutiques ont une porte : approche-toi et entre saluer le commerçant. Quatre d'entre elles ont un boîtier d'alerte relié au centre de supervision urbain, comme en vrai à Nice : s'il est déclenché, le central t'envoie. À mi-vacation, tu demandes ta pause au central (vingt minutes) : il peut te la repousser s'il y a trop d'appels.</section>
-  <section class="card small"><b>Un rythme pour le concours.</b> Dans le secteur Jean-Médecin, les interventions s'enchaînent : de courts moments calmes, beaucoup de moments chargés. Le plus souvent, c'est toi qui vois la situation, ou un passant qui vient te chercher. Le poste te demande si tu es disponible ; le CSU te signale ce que montrent ses caméras (et seulement ça) ; tu remarques toi-même des comportements, qui se révèlent parfois tout à fait normaux ; des gens t'interpellent (« Au voleur ! », un vol à la tire au tram, un homme qui titube sur les rails…), et tu peux parler à presque tous les passants. Cinq interventions nouvelles portent sur l'interpellation : quand appréhender (article 73 du code de procédure pénale), quand surtout ne pas le faire, et comment rendre compte à l'officier de police judiciaire. Les commerces équipés d'un boîtier d'alerte sont des triangles orange sur la carte. Chaque intervention se joue en plusieurs étapes, avec des personnes dont l'attitude change selon ta façon de leur parler ; puis tu passes ton bilan radio, tu tries ton compte rendu (fait constaté, déclaration, supposition) et tu lis un débriefing sur neuf critères, avec les articles de loi. Le droit appliqué est celui en vigueur le 13 novembre 2026.</section>
-  <section class="card small"><b>La radio, comme en service.</b> Tu es « Azur 12 ». Le central propose les missions à toutes les patrouilles : tu annonces ton délai, et il envoie l'équipage le mieux placé (parfois toi, parfois un autre). Tu entends les autres équipages, qui épellent les noms et les plaques avec l'alphabet radio (Alpha, Bravo, Charlie…). Les indicatifs (« Azur ») sont inventés exprès : le jeu ne reproduit aucun indicatif ni aucune fréquence réels. À l'armurerie, c'est toi qui fais les gestes : prendre ton arme, canon vers le tube à sable, contrôler la chambre, approvisionner, mettre à l'étui, signer le registre. C'est une simulation simplifiée : les vrais gestes s'apprennent avec le moniteur, pendant la formation préalable à l'armement.</section>
-  <section class="card small"><b>À savoir :</b> ici, tu joues un <b>policier municipal</b>, pas un ASVP : c'est fait pour te familiariser avec ses pouvoirs avant de lire les leçons. <b>Ma patrouille</b> et la <b>balade</b> sont à la vraie échelle (1 m dans le jeu = 1 m en vrai), sur le plan de l'IGN ; le local du 7 rue d'Alsace-Lorraine est placé d'après la Base Adresse Nationale et une vidéo Street View de juillet 2025 ; son intérieur est imaginé. L'<b>ancienne carte simplifiée</b>, elle, est environ 3 fois plus petite qu'en vrai et ses immeubles ne sont pas copiés un par un. Le rendu s'adapte à ton téléphone : halo des lumières, reflets, pluie et ombres se coupent tout seuls si l'image saccade. Le 5/7, place du Général-de-Gaulle, ce sont les bureaux. Les règles sur l'arme viennent du code de la sécurité intérieure ; les gestes à l'armurerie (tube à sable, ordre de mise en sécurité) viennent de règlements intérieurs de services de police municipale : ton futur service aura le sien, et c'est lui qui fera foi. Les horaires des vacations, les consignes du jour et les arrêtés municipaux cités dans le jeu sont des exemples.</section>`;
+`;
 }
 function bindJeu(){ document.querySelectorAll("[data-gmode]").forEach(b=>b.addEventListener("click",()=>Game.open(b.dataset.gmode)));
   document.querySelectorAll("[data-rs]").forEach(b=>b.addEventListener("click",()=>{(P.jeu||(P.jeu={n:0,best:0,sc:{}})).rs=+b.dataset.rs;save();Game.open("reel");}));
@@ -3233,16 +3306,13 @@ function bindJeu(){ document.querySelectorAll("[data-gmode]").forEach(b=>b.addEv
     document.querySelectorAll("[data-un]").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }));
   document.querySelectorAll("[data-gv]").forEach(b=>b.addEventListener("click",()=>{ const v=+b.dataset.gv, j=P.jeu||(P.jeu={n:0,best:0,sc:{}}); if(v) delete j.gv; else j.gv=0; save();
     document.querySelectorAll("[data-gv]").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }));
-  /* état et essai de la voix : synthèse vocale du téléphone (absente de certaines applis) */
-  { const vn=document.getElementById("voxNow"), bt=document.getElementById("voxTest"), sup=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
-    const frv=()=>{ try{ return (speechSynthesis.getVoices()||[]).find(v=>/^fr/i.test(v.lang))||null; }catch(e){ return null; } };
-    const upd=()=>{ if(vn) vn.textContent=!sup?"· voix indisponible dans cette appli":!P.snd?"· le son de l'appli est coupé":frv()?"· voix française trouvée":"· à tester"; };
-    upd(); if(sup){ try{ speechSynthesis.addEventListener("voiceschanged",upd); }catch(e){} }
-    if(bt) bt.addEventListener("click",()=>{ if(!sup){ upd(); return; }
-      try{ const u=new SpeechSynthesisUtterance("Central à Azur douze. Essai radio. Parlez."); u.lang="fr-FR"; const v=frv(); if(v) u.voice=v; u.rate=1.05; let ok=0;
-        u.onstart=()=>{ ok=1; if(vn) vn.textContent="· la voix fonctionne"; }; u.onerror=()=>{ if(vn) vn.textContent="· la voix ne répond pas ici"; };
-        speechSynthesis.cancel(); speechSynthesis.speak(u); if(vn) vn.textContent="· essai en cours…";
-        setTimeout(()=>{ if(!ok&&vn) vn.textContent="· aucun son : voix indisponible dans cette appli"; },3500); }catch(e){ if(vn) vn.textContent="· voix indisponible dans cette appli"; } }); }
+  /* essai de la voix : une phrase du poste avec les voix enregistrées du jeu (v29 ; avant : synthèse du téléphone, plus utilisée) */
+  { const vn=document.getElementById("voxNow"), bt=document.getElementById("voxTest"), up=t=>{ if(vn) vn.textContent=t; };
+    up(P.snd?"":"· le son de l'appli est coupé");
+    if(bt) bt.addEventListener("click",()=>{ if(!P.snd){ up("· le son est coupé : touche le haut-parleur en haut, puis réessaie"); return; }
+      const V=(typeof Game!=="undefined"&&Game._vx)||(window.__pmGame&&window.__pmGame._vx); let ok=false;
+      try{ ok=!!(V&&V.say("poste","Reçu Azur 12, bonne vacation.",{})); }catch(e){}
+      up(ok?"· tu dois entendre le poste":"· voix indisponible ici : les phrases s'affichent à l'écran"); }); }
   /* réglage des graphismes : « Auto » efface le choix, sinon le niveau est fixé (lu par le jeu à l'ouverture) */
   document.querySelectorAll("[data-gq]").forEach(b=>b.addEventListener("click",()=>{ const v=+b.dataset.gq, j=P.jeu||(P.jeu={n:0,best:0,sc:{}});
     if(v<0) delete j.qm; else j.qm=v; save();
@@ -3268,7 +3338,7 @@ function homeHTML(){
   const ns=nextStep();
   const withQ=MODULES.filter(m=>(QBY[m.id]||[]).length);
   const started=withQ.filter(m=>modStats(m.id).seen>0).sort((a,b)=>modStats(a.id).pct-modStats(b.id).pct);
-  const weak=[...started,...withQ.filter(m=>!started.includes(m))].slice(0,3);
+  const weak=started.filter(m=>modStats(m.id).pct<70).slice(0,3);
   const lastR=P.reps.length?P.reps[P.reps.length-1]:null;
   return `
   <section class="card stack" style="gap:14px">
@@ -3287,20 +3357,33 @@ function homeHTML(){
     <p class="lead">${esc(ns.why)}</p>
     ${ns.btn}
   </section>
-  ${(()=>{ const d=DEBUT.filter(f=>fstate(f).lv>=2).length; if(d>=DEBUT.length) return ""; const nx=DEBUT.find(f=>fstate(f).lv<2); return `<section class="card row" style="justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">Fiches · Débuter</div><b>${d}/${DEBUT.length} notions comprises</b><div class="muted small">Prochaine : ${esc(nx.t)}</div></div><button class="btn primary" data-fiche="${nx.id}"><span>Ouvrir</span><span class="k">›</span></button></section>`; })()}
+  ${(()=>{ const dD=DEBUT.filter(f=>fstate(f).lv>=2).length, nx=DEBUT.find(f=>fstate(f).lv<2);
+    const t1=nx?`<button class="tile" data-fiche="${nx.id}"><span class="ti">FICHES</span><b>L'essentiel</b><span>${dD} sur ${DEBUT.length} notions comprises. Suivante : ${esc(nx.t)}</span></button>`
+      :`<button class="tile" data-go="f-lignes"><span class="ti">FICHES</span><b>Lignes à retenir</b><span>Une ligne par notion, pour réviser vite</span></button>`;
+    const t2=rev&&ns.k!=="Révision"?`<button class="tile" data-start="revision"><span class="ti">QUIZ</span><b>Mes erreurs</b><span>${rev} question${rev>1?"s":""} à refaire</span></button>`
+      :`<button class="tile" data-start="rapide"><span class="ti">QUIZ</span><b>Quiz rapide</b><span>10 questions mélangées</span></button>`;
+    return `<h2 class="domh">Réviser<span>Quelques minutes suffisent</span></h2><div class="tiles">${t1}${t2}</div>`; })()}
+  <h2 class="domh">Jouer<span>Pour apprendre autrement</span></h2>
+  <div class="tiles">
+    <button class="tile dark" data-go="jeu"><span class="ti">3D</span><b>Patrouille</b><span>Une journée de service dans le vrai Nice, de la gare à Garibaldi</span></button>
+    <button class="tile dark" data-go="enligne"><span class="ti">EN LIGNE</span><b>Défi entre potes</b><span>Le quiz à plusieurs, en direct, jusqu'à 8</span></button>
+  </div>
   ${(()=>{ const L=FORM.levelStats(), lv=FORM.curLevel(), l=L[lv-1], frag=FORM.notions().filter(n=>n.st==="frag").length; return `<section class="card stack" style="gap:8px"><div class="eyebrow">Ton parcours, niveau ${lv} sur 5</div><b style="font-size:19px;line-height:1.25">${esc(l.t)}</b><span class="bar" aria-hidden="true"><i style="width:${l.pct}%"></i></span><div class="muted small">${l.mast} question${l.mast>1?"s":""} maîtrisée${l.mast>1?"s":""} sur ${l.tot} dans ce niveau${frag?`, ${frag} notion${frag>1?"s":""} fragile${frag>1?"s":""} à revoir`:""}.</div><button class="btn full" data-go="progression"><span>Ma progression</span><span class="k">›</span></button></section>`; })()}
-  <section class="card row" style="justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">Jeu 3D, la vraie carte de Nice</div><b>Ma journée de policier municipal</b><div class="muted small">Le poste et ton équipier te posent des questions dans les moments calmes</div></div><button class="btn primary" data-go="jeu"><span>Jouer</span><span class="k">›</span></button></section>
-  <h2>À renforcer</h2>
-  <div class="stack" style="gap:10px">${weak.map(m=>{ const s=modStats(m.id); return `<button class="mod" data-start="mod:${m.id}"><span class="code">${esc(m.code)}</span><span><span class="tt">${esc(m.t)}</span><span class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span></span><span class="pill ${s.seen?(s.pct>=70?"ok":"bad"):"no"}">${s.seen?s.pct+" %":"à commencer"}</span></button>`; }).join("")}</div>
+  ${weak.length?`<h2 class="domh">À renforcer<span>Les leçons où tu as le plus d'erreurs</span></h2>
+  <div class="stack" style="gap:10px">${weak.map(m=>{ const s=modStats(m.id); return `<button class="mod" data-start="mod:${m.id}"><span class="code">${esc(m.code)}</span><span><span class="tt">${esc(m.t)}</span><span class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span></span><span class="pill bad">${s.pct} %</span></button>`; }).join("")}</div>`:""}
   ${lastR?`<section class="card row" style="justify-content:space-between;align-items:center"><div><div class="muted small">Dernier rapport · ${esc(SID[lastR.sid]?SID[lastR.sid].t:"")}</div><b style="font-family:var(--display);font-size:28px">${fr(lastR.note)}/20</b></div><button class="btn small" data-go="rapport"><span>Mes rapports</span><span class="k">›</span></button></section>`:""}
   <section class="card small"><b>Ta voie :</b> en tant qu'ASVP, le <b>1er concours interne</b> (après 2 ans de fonctions au 1er janvier) : rapport de 2 h, entretien, sport. <button class="back" data-mod="concours" style="padding:4px 0">Tout savoir sur le concours ›</button></section>`;
 }
 
 /* =============== Leçons =============== */
 function lessonsHTML(){
-  return `${segHTML("lecons")}<h1>Leçons</h1><p class="lead">${MODULES.length} modules. Les points <span class="r"><b>en rouge</b></span> sont ceux que le jury attend à coup sûr.</p>
-  <div class="stack" style="gap:10px">${MODULES.map(m=>{ const s=modStats(m.id); return `<button class="mod" data-mod="${m.id}"><span class="code">${esc(m.code)}</span><span><span class="tt">${esc(m.t)}</span><br><span class="st">${esc(m.sub)}</span>${s.n?`<span class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span>`:""}</span>${P.read[m.id]?`<span class="pill ok">Lue</span>`:`<span class="pill no">À lire</span>`}</button>`; }).join("")}</div>`;
+  const row=m=>{ const s=modStats(m.id); return `<button class="mod" data-mod="${m.id}"><span class="code">${esc(m.code)}</span><span><span class="tt">${esc(m.t)}</span><br><span class="st">${esc(m.sub)}</span>${s.n?`<span class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span>`:""}</span>${P.read[m.id]?`<span class="pill ok">Lue</span>`:`<span class="pill no">À lire</span>`}</button>`; };
+  const lues=MODULES.filter(m=>P.read[m.id]).length;
+  return `${segHTML("lecons")}<p class="lead">${MODULES.length} leçons, ${lues} lue${lues>1?"s":""}. Les points <span class="r"><b>en rouge</b></span> sont ceux que le jury attend à coup sûr.</p>
+  ${domChips()}
+  ${byDom(()=>true,ms=>`<div class="stack" style="gap:10px">${ms.map(row).join("")}</div>`)}`;
 }
+
 function lessonHTML(id){
   const m=MOD[id], n=(QBY[id]||[]).length;
   const body = s=>s.html.replace("$TRAME", esc(TRAME_TEXTE)).replace(/<table class="tb">/g,'<div class="tbw"><table class="tb">').replace(/<\/table>/g,"</table></div>");
@@ -3332,20 +3415,27 @@ function askOne(it){ openSheet(FORM.qHTML(it,{c:"revision",eb:"Révision"})); FO
 
 /* =============== Quiz =============== */
 function quizHubHTML(){
-  const rev=toReview().length, g=global(), last=P.exams.slice(-5).reverse();
+  const rev=toReview().length, g=global(), last=P.exams.slice(-5).reverse(), lv=FORM.curLevel();
+  const row=m=>{ const s=modStats(m.id); return `<button class="mod" data-start="mod:${m.id}"><span class="code">${esc(m.code)}</span><span><span class="tt">${esc(m.t)}</span><span class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span></span><span class="pill ${s.pct>=70?"ok":"no"}">${s.mast}/${s.n}</span></button>`; };
   return `<h1>Quiz</h1>
+  <button class="qprog" data-go="progression"><span class="code">${lv}/5</span><span><b>Ma progression</b><br><span class="st">Niveau ${lv} sur 5, ${g.mast} question${g.mast>1?"s":""} maîtrisée${g.mast>1?"s":""}, notions fragiles</span></span><span class="k" aria-hidden="true">›</span></button>
+  <h2 class="domh">Seul<span>À ton rythme</span></h2>
   <div class="modes">
     <button class="mode hl" data-start="examen"><b>Examen blanc</b><span>30 questions de droit et d'institutions, note sur 20</span></button>
     <button class="mode" data-start="rapide"><b>Quiz rapide</b><span>10 questions mélangées</span></button>
     <button class="mode" data-start="revision" ${rev?"":"disabled"}><b>Mes erreurs</b><span>${rev?rev+" question"+(rev>1?"s":"")+" ratée"+(rev>1?"s":"")+" à refaire":"Aucune erreur à refaire"}</span></button>
     <button class="mode" data-start="nouveau" ${QUESTIONS.length-g.seen?"":"disabled"}><b>Jamais vues</b><span>${QUESTIONS.length-g.seen} restantes</span></button>
   </div>
-  <button class="mod el-entry" data-go="enligne"><span class="code">8</span><span><span class="tt">Défi en ligne</span><br><span class="st">Jusqu'à 8 joueurs en direct : crée une partie et envoie le code à tes potes</span></span><span class="k" style="font-family:var(--display);font-size:22px;color:var(--muted)">›</span></button>
-  <button class="mod" data-go="progression"><span class="code">${FORM.curLevel()}/5</span><span><span class="tt">Ma progression</span><br><span class="st">Niveau, notions fragiles, erreurs qui reviennent, historique</span></span><span class="k" style="font-family:var(--display);font-size:22px;color:var(--muted)">›</span></button>
   ${last.length?`<section class="card"><h3>Derniers examens blancs</h3><table class="tb">${last.map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("fr-FR")}</td><td style="text-align:right"><b>${fr(e.s)}/20</b></td></tr>`).join("")}</table></section>`:""}
-  <h2>Par thème</h2>
-  <div class="stack" style="gap:10px">${MODULES.filter(m=>(QBY[m.id]||[]).length).map(m=>{ const s=modStats(m.id); return `<button class="mod" data-start="mod:${m.id}"><span class="code">${esc(m.code)}</span><span><span class="tt">${esc(m.t)}</span><span class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span></span><span class="pill ${s.pct>=70?"ok":"no"}">${s.mast}/${s.n}</span></button>`; }).join("")}</div>`;
+  <h2 class="domh">À plusieurs<span>Avec tes potes, en direct</span></h2>
+  <button class="qe-online" data-go="enligne"><span class="qe-ic" aria-hidden="true"><svg viewBox="0 0 48 32" width="48" height="32"><circle cx="12" cy="11" r="5"/><circle cx="36" cy="11" r="5"/><circle cx="24" cy="9" r="6"/><path d="M2 30c0-6 4-10 10-10s10 4 10 10M26 30c0-6 4-10 10-10s10 4 10 10M13 30c0-7 5-12 11-12s11 5 11 12"/></svg></span>
+    <span class="qe-t"><b>Défi en ligne</b><span>Jusqu'à 8 joueurs. Crée une partie, envoie le code à tes potes, et répondez aux mêmes questions en même temps.</span>
+    <span class="qe-leds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="k" aria-hidden="true">›</span></button>
+  <h2 class="domh">Par thème<span>Les questions d'une leçon</span></h2>
+  ${domChips()}
+  ${byDom(m=>(QBY[m.id]||[]).length,ms=>`<div class="stack" style="gap:10px">${ms.map(row).join("")}</div>`)}`;
 }
+
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function startQuiz(kind){
   let list,title,exam=false;
