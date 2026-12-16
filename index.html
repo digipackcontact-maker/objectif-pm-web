@@ -422,7 +422,43 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-7
 .el-pod.p2{order:1;min-height:104px}.el-pod.p3{order:3;min-height:88px}
 .el-pn{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--accent)}
 .el-help p{margin:8px 0;line-height:1.45}
-@media (prefers-reduced-motion:reduce){.el-timer i{transition:none!important}.el-led{transition:none}}
+/* v28.3 : écrans plus clairs (étapes, créer / rejoindre, places libres, compte à rebours, détail des points) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.el-hero{text-align:left;padding:18px 16px 14px}
+.el-h{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05;color:#EAF2FF;margin:4px 0 8px}
+.el-hero .el-leds{justify-content:flex-start;margin:4px 0 8px}.el-hero .el-rsub{color:#AFC0D8;font-size:15px;line-height:1.4}
+.el-step{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.el-step label{display:block;margin-top:3px}.el-step input{margin:8px 0 6px}
+.el-step2{align-items:center;margin:4px 0 10px}.el-step2 b{font-size:17px}
+.el-sn{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:700;font-size:18px;display:grid;place-items:center}
+.el-choix{display:grid;gap:12px;margin:0 0 14px}@media (min-width:560px){.el-choix{grid-template-columns:1fr 1fr}}
+.el-c{display:flex;flex-direction:column;margin:0}.el-c h3{margin:0 0 4px}.el-c p{margin:0 0 10px;flex:1}
+.el-c.pre{box-shadow:inset 0 0 0 2px var(--accent)}
+.el .el-c .el-in{margin:0 0 10px}
+.btn.big{min-height:54px;font-size:18px;justify-content:center;text-align:center}
+.el-how{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;gap:10px}
+.el-how li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;line-height:1.4}
+.el-how li::before{counter-increment:e;content:counter(e);width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:15px}
+.el-bar{display:grid;grid-template-columns:104px 1fr auto;gap:10px;align-items:center;padding:5px 0}
+.el-bar span{font-size:14px}.el-bar b{font-family:var(--display);font-size:16px;white-space:nowrap}
+.el-bar i{display:block;height:10px;border-radius:5px;background:var(--ok)}.el-bar i.v{background:var(--accent);opacity:.8}.el-bar i.s{background:#E0A526}
+.el-note{text-align:center;margin:4px 8px 14px}
+.el-share{margin:0 0 8px}.el-ok{color:var(--ok);text-align:center;margin:0 0 12px;font-weight:600}
+.el-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.el-slot{border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:50px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.el-slot.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.el-slot.me{box-shadow:inset 0 0 0 1px var(--accent)}
+.el-slot b{overflow-wrap:anywhere;font-size:16px}.el-slot span{font-size:12.5px;color:var(--muted)}.el-slot span:empty{display:none}
+.el-wait h3{margin-top:0}
+.el-go{padding:22px 16px}.el-cd{font-family:var(--display);font-weight:700;font-size:96px;line-height:1;color:#EAF2FF;text-shadow:0 0 26px rgba(110,164,255,.5)}
+.el-fin{margin:6px 0 4px;font-size:32px}
+.el-left{min-width:3.2ch;text-align:right}
+.el-verdict b{display:block;font-size:18px}.el-verdict span{display:block;font-weight:600;font-size:14px;margin-top:3px;opacity:.92}
+.el-scan .el-led{animation:elscan 1.6s infinite}
+.el-scan .el-led:nth-child(2){animation-delay:.2s}.el-scan .el-led:nth-child(3){animation-delay:.4s}.el-scan .el-led:nth-child(4){animation-delay:.6s}
+.el-scan .el-led:nth-child(5){animation-delay:.8s}.el-scan .el-led:nth-child(6){animation-delay:1s}.el-scan .el-led:nth-child(7){animation-delay:1.2s}.el-scan .el-led:nth-child(8){animation-delay:1.4s}
+@keyframes elscan{0%,40%,100%{background:#22304A;box-shadow:inset 0 0 0 1px #33456A}15%{background:#6EA4FF;box-shadow:0 0 8px rgba(110,164,255,.7)}}
+@media (prefers-reduced-motion:reduce){.el-timer i{transition:none!important}.el-led{transition:none}.el-scan .el-led{animation:none}}
 </style>
 </head>
 <body>
@@ -2918,7 +2954,7 @@ function current(){
   const h=location.hash.slice(1);
   if(h.startsWith("m-") && MOD[h.slice(2).split("@")[0]]) return h;
   if(h==="progression") return h;
-  if(h==="enligne") return h;
+  if(h==="enligne"||/^rejoindre-[A-Za-z0-9]{5}$/.test(h)) return "enligne";   /* v28.3 : lien d'invitation …#rejoindre-CODE */
   if(h.startsWith("r-") && (SID[h.slice(2)] || h==="r-trame" || h==="r-phrase")) return h;
   if(h.startsWith("f-") && (FID[h.slice(2)] || h==="f-lignes" || h==="f-debut")) return h;
   if(h==="apprendre") return P.ap||"fiches";
@@ -3292,7 +3328,7 @@ function quizHubHTML(){
     <button class="mode" data-start="revision" ${rev?"":"disabled"}><b>Mes erreurs</b><span>${rev?rev+" question"+(rev>1?"s":"")+" ratée"+(rev>1?"s":"")+" à refaire":"Aucune erreur à refaire"}</span></button>
     <button class="mode" data-start="nouveau" ${QUESTIONS.length-g.seen?"":"disabled"}><b>Jamais vues</b><span>${QUESTIONS.length-g.seen} restantes</span></button>
   </div>
-  <button class="mod el-entry" data-go="enligne"><span class="code">8</span><span><span class="tt">Défi en ligne</span><br><span class="st">Jusqu'à 8 joueurs sur un canal : points, classement, ligue</span></span><span class="k" style="font-family:var(--display);font-size:22px;color:var(--muted)">›</span></button>
+  <button class="mod el-entry" data-go="enligne"><span class="code">8</span><span><span class="tt">Défi en ligne</span><br><span class="st">Jusqu'à 8 joueurs en direct : crée une partie et envoie le code à tes potes</span></span><span class="k" style="font-family:var(--display);font-size:22px;color:var(--muted)">›</span></button>
   <button class="mod" data-go="progression"><span class="code">${FORM.curLevel()}/5</span><span><span class="tt">Ma progression</span><br><span class="st">Niveau, notions fragiles, erreurs qui reviennent, historique</span></span><span class="k" style="font-family:var(--display);font-size:22px;color:var(--muted)">›</span></button>
   ${last.length?`<section class="card"><h3>Derniers examens blancs</h3><table class="tb">${last.map(e=>`<tr><td>${new Date(e.t).toLocaleDateString("fr-FR")}</td><td style="text-align:right"><b>${fr(e.s)}/20</b></td></tr>`).join("")}</table></section>`:""}
   <h2>Par thème</h2>
@@ -12761,7 +12797,8 @@ return {_gf:(typeof GF!=="undefined"?GF:null),_form:FORM,open,close,supported,_v
 window.__pmGame=Game;
 
 /* ===================== enligne.js — v28 : le défi en ligne (jusqu'à 8 joueurs) =====================
-   Un « canal » radio : un code de 5 caractères, jusqu'à 8 joueurs, affichés par leur prénom (v28.1 : plus d'indicatifs « Azur »).
+   Une partie : un code de 5 caractères, jusqu'à 8 joueurs, affichés par leur prénom (v28.1). v28.3 : écrans réécrits (prénom, créer ou rejoindre,
+   envoyer le code, places libres, compte à rebours, détail des points) ; un lien …#rejoindre-CODE remplit le code.
    Les questions viennent de la banque du quiz (mêmes réponses, mêmes explications) et des comptes rendus des interventions du jeu
    (fait constaté / déclaration / supposition). Points : bonne réponse 500, rapidité jusqu'à 500, série jusqu'à 250.
    L'hôte garde les bonnes réponses : elles ne partent qu'à la fin du temps de chaque question.
@@ -12864,27 +12901,27 @@ const EL=(()=>{
   function nextInd(){for(let i=1;i<=MAXJ;i++)if(![...G.pl.values()].some(p=>p.ind===i))return i;return 0;}
   function myEntry(){const e=me();return {id:e.id,nom:e.nom,gr:gradeOf(e.xp),lig:e.lig||"",ind:0,last:Date.now()};}
 
-  function resetGame(){clearInterval(G.tick);clearTimeout(G.nextT);G.k=-1;G.Q=null;G.pick=null;G.ans=new Set();G.rev=null;G.tots={};G.gain={};G.rk=[];G.prevRk=[];G.stats={};G.fin=null;G.list=[];G.A={};G.streak={};}
+  function resetGame(){clearInterval(G.tick);clearTimeout(G.nextT);G.k=-1;G.Q=null;G.pick=null;G.ans=new Set();G.rev=null;G.tots={};G.gain={};G.rk=[];G.prevRk=[];G.stats={};G.fin=null;G.det={};G.copie="";G.list=[];G.A={};G.streak={};}
   function quit(msg){clearInterval(hbT);clearInterval(joinT);hbT=joinT=null;N.leave();resetGame();G.st="menu";G.role=null;G.code=null;G.host=null;G.pl=new Map();G.info=msg||"";paint();}
   function startHB(){clearInterval(hbT);hbT=setInterval(()=>{N.send({t:"hb"});N.keep();
       if(isHost()){const now=Date.now();let ch=false;for(const p of [...G.pl.values()])if(p.id!==ME()&&now-p.last>15000){if(G.st==="lobby"){G.pl.delete(p.id);ch=true;}else p.off=1;}if(ch){lobby();paint();}else if(G.st==="lobby")lobby();}
-      else if(G.code&&G.host&&Date.now()-G.hostSeen>16000)quit("Le canal s'est tu : l'hôte a quitté ou la liaison est coupée.");},HB_MS);}
+      else if(G.code&&G.host&&Date.now()-G.hostSeen>16000)quit("La partie s'est arrêtée : "+hostName()+" a quitté, ou la connexion est coupée.");},HB_MS);}
 
   /* ----- hôte ----- */
-  async function ouvrir(){G.err="";G.st="connexion";paint();if(!(await N.connect())){G.st="menu";G.err="Pas de liaison avec les relais : vérifie ta connexion internet.";paint();return;}
+  async function ouvrir(){G.err="";G.st="connexion";paint();if(!(await N.connect())){G.st="menu";G.err="Pas de connexion au serveur du jeu : vérifie ton internet (wifi ou 4G), puis réessaie.";paint();return;}
     resetGame();G.role="host";G.code=rid(5);G.host=ME();G.hostSeen=Date.now();G.pl=new Map();const e=myEntry();e.ind=1;G.pl.set(e.id,e);
     N.join(G.code);G.st="lobby";startHB();lobby();paint();}
   function lobby(){if(!isHost())return;N.send({t:"lob",st:G.st==="lobby"?"lobby":"jeu",pl:plArr().map(p=>({id:p.id,nom:p.nom,ind:p.ind,gr:p.gr,lig:p.lig})),th:G.th,n:G.n,dur:G.dur,lig:me().lig||""});}
   N.on.hi=o=>{if(!isHost())return;const known=G.pl.get(o.id);
-    if(!known&&G.st!=="lobby"){N.send({t:"non",to:o.id,why:"Une partie est en cours sur ce canal : attends qu'elle se termine."});return;}
-    if(!known&&G.pl.size>=MAXJ){N.send({t:"non",to:o.id,why:"Le canal est complet (8 joueurs au plus)."});return;}
+    if(!known&&G.st!=="lobby"){N.send({t:"non",to:o.id,why:"Cette partie a déjà commencé : attends la fin, ou crée ta propre partie."});return;}
+    if(!known&&G.pl.size>=MAXJ){N.send({t:"non",to:o.id,why:"Cette partie est complète (8 joueurs au plus)."});return;}
     const p=known||{id:o.id,ind:nextInd()};p.nom=uniqueName(cleanName(o.nom)||"Joueur",o.id);p.gr=Math.max(0,Math.min(GRADES.length-1,o.gr|0));p.lig=cleanCode(o.lig,6);p.last=Date.now();p.off=0;G.pl.set(o.id,p);lobby();paint();};
   N.on.hb=o=>{const p=G.pl.get(o.id);if(p){p.last=Date.now();p.off=0;}if(o.id===G.host)G.hostSeen=Date.now();};
-  N.on.bye=o=>{if(o.id===G.host&&!isHost()){quit("L'hôte a fermé le canal.");return;}if(isHost()){if(G.st==="lobby")G.pl.delete(o.id);else{const p=G.pl.get(o.id);if(p)p.off=1;}lobby();paint();}};
+  N.on.bye=o=>{if(o.id===G.host&&!isHost()){quit(hostName()+" a fermé la partie.");return;}if(isHost()){if(G.st==="lobby")G.pl.delete(o.id);else{const p=G.pl.get(o.id);if(p)p.off=1;}lobby();paint();}};
   function lancer(){if(!isHost()||G.st!=="lobby")return;const l=pool(G.th);if(!l.length)return;resetGame();
     G.list=shuf(l).slice(0,G.n).map(q=>{const ord=shuf(q.o.map((_,i)=>i));return {q:q.q,o:ord.map(i=>q.o[i]),a:ord.indexOf(q.a),e:q.e,lab:q.lab};});
     for(const p of G.pl.values()){G.tots[p.id]=0;G.streak[p.id]=0;G.stats[p.id]={ok:0,sm:0};}
-    G.st="jeu";N.send({t:"go",th:G.th,n:G.list.length,dur:G.dur,pl:plArr().map(p=>({id:p.id,nom:p.nom,ind:p.ind,gr:p.gr}))});nextQ();}
+    G.st="jeu";G.goT=Date.now();N.send({t:"go",th:G.th,n:G.list.length,dur:G.dur,pl:plArr().map(p=>({id:p.id,nom:p.nom,ind:p.ind,gr:p.gr}))});paint();G.nextT=setTimeout(nextQ,CD_MS);}
   function nextQ(){clearInterval(G.tick);G.k++;if(G.k>=G.list.length){finir();return;}
     const Q=G.list[G.k];G.A={};G.ans=new Set();G.qT=Date.now();
     const msg={t:"q",k:G.k,n:G.list.length,q:Q.q,o:Q.o,lab:Q.lab,dur:G.dur};N.send(msg);onQ(msg);
@@ -12892,29 +12929,29 @@ const EL=(()=>{
   function onAnswer(id,k,c,ms){if(!isHost()||k!==G.k||G.A[id]||!G.pl.has(id))return;c=c|0;if(c<0||c>=G.list[G.k].o.length)return;
     G.A[id]={c,ms:Math.max(250,Math.min(G.dur*1000,(+ms)||G.dur*1000))};G.ans.add(id);N.send({t:"ans",k:G.k,who:[...G.ans]});paint();}
   N.on.a=o=>onAnswer(o.id,o.k,o.c,o.ms);
-  function reveal(){clearInterval(G.tick);const Q=G.list[G.k],gain={},pick={};
-    for(const p of G.pl.values()){const A=G.A[p.id];let g=0;if(A){pick[p.id]=A.c;if(A.c===Q.a){G.streak[p.id]=(G.streak[p.id]||0)+1;g=500+Math.round(500*Math.max(0,G.dur*1000-A.ms)/(G.dur*1000))+Math.min(250,50*(G.streak[p.id]-1));G.stats[p.id].ok++;G.stats[p.id].sm=Math.max(G.stats[p.id].sm,G.streak[p.id]);}else G.streak[p.id]=0;}else G.streak[p.id]=0;
+  function reveal(){clearInterval(G.tick);const Q=G.list[G.k],gain={},pick={},det={};
+    for(const p of G.pl.values()){const A=G.A[p.id];let g=0;if(A){pick[p.id]=A.c;if(A.c===Q.a){G.streak[p.id]=(G.streak[p.id]||0)+1;const v=Math.round(500*Math.max(0,G.dur*1000-A.ms)/(G.dur*1000)),sr=Math.min(250,50*(G.streak[p.id]-1));g=500+v+sr;det[p.id]=[500,v,sr];G.stats[p.id].ok++;G.stats[p.id].sm=Math.max(G.stats[p.id].sm,G.streak[p.id]);}else G.streak[p.id]=0;}else G.streak[p.id]=0;
       gain[p.id]=g;G.tots[p.id]=(G.tots[p.id]||0)+g;}
     const rk=Object.keys(G.tots).sort((x,y)=>G.tots[y]-G.tots[x]);
-    const msg={t:"r",k:G.k,ok:Q.a,e:Q.e,gain,tot:G.tots,pick,rk};N.send(msg);onR(msg);
+    const msg={t:"r",k:G.k,ok:Q.a,e:Q.e,gain,tot:G.tots,pick,rk,det};N.send(msg);onR(msg);
     G.nextT=setTimeout(nextQ,REVEAL_MS);}
   function finir(){const rk=Object.keys(G.tots).sort((x,y)=>G.tots[y]-G.tots[x]);const msg={t:"f",tot:G.tots,rk,stats:G.stats,pl:plArr().map(p=>({id:p.id,nom:p.nom,ind:p.ind,gr:p.gr}))};N.send(msg);onF(msg);}
   function rejouer(){if(!isHost())return;resetGame();for(const p of [...G.pl.values()])if(p.off)G.pl.delete(p.id);G.st="lobby";lobby();paint();}
 
   /* ----- joueur ----- */
-  async function rejoindre(code){code=cleanCode(code,5);if(code.length!==5){G.err="Le code d'un canal a 5 caractères.";paint();return;}
-    G.err="";G.st="connexion";paint();if(!(await N.connect())){G.st="menu";G.err="Pas de liaison avec les relais : vérifie ta connexion internet.";paint();return;}
+  async function rejoindre(code){code=cleanCode(code,5);if(code.length!==5){G.err="Le code d'une partie a 5 caractères (lettres et chiffres).";paint();return;}
+    G.err="";G.st="connexion";paint();if(!(await N.connect())){G.st="menu";G.err="Pas de connexion au serveur du jeu : vérifie ton internet (wifi ou 4G), puis réessaie.";paint();return;}
     resetGame();G.role="player";G.code=code;G.host=null;G.pl=new Map();N.join(code);G.st="attente";paint();
     const e=me();let tries=0;const hi=()=>{N.send({t:"hi",nom:e.nom,gr:gradeOf(e.xp),lig:e.lig||""});};hi();
-    clearInterval(joinT);joinT=setInterval(()=>{if(G.st!=="attente"){clearInterval(joinT);return;}if(++tries>12){clearInterval(joinT);quit("Aucun hôte ne répond sur le canal "+code+". Vérifie le code.");return;}hi();},1500);
+    clearInterval(joinT);joinT=setInterval(()=>{if(G.st!=="attente"){clearInterval(joinT);return;}if(++tries>12){clearInterval(joinT);quit("Personne n'a créé la partie "+code+". Vérifie le code avec ton pote : il doit rester sur l'écran de sa partie.");return;}hi();},1500);
     startHB();}
-  N.on.non=o=>{if(G.role==="player"&&G.st==="attente")quit(String(o.why||"Canal refusé."));};
+  N.on.non=o=>{if(G.role==="player"&&G.st==="attente")quit(String(o.why||"Impossible d'entrer dans cette partie."));};
   N.on.lob=o=>{if(isHost())return;if(G.host&&o.id!==G.host)return;G.host=o.id;G.hostSeen=Date.now();
     G.pl=new Map();for(const p of (o.pl||[]).slice(0,MAXJ))G.pl.set(p.id,{id:p.id,nom:cleanName(p.nom),ind:p.ind|0,gr:p.gr|0,lig:cleanCode(p.lig,6)});
-    if(!G.pl.has(ME())){if(G.st!=="attente"&&G.st!=="menu")quit("L'hôte t'a retiré du canal.");return;}
+    if(!G.pl.has(ME())){if(G.st!=="attente"&&G.st!=="menu")quit("Tu n'es plus dans la partie : ta connexion a été coupée trop longtemps.");return;}
     G.th=THID[o.th]?o.th:"tout";G.n=o.n|0;G.dur=Math.max(5,Math.min(60,o.dur|0));G.hostLig=cleanCode(o.lig,6);
     if(G.st==="attente"||G.st==="fin"&&o.st==="lobby"){resetGame();G.st="lobby";}paint();};
-  N.on.go=o=>{if(isHost()||o.id!==G.host)return;G.hostSeen=Date.now();resetGame();G.n=o.n|0;G.dur=o.dur|0;G.st="jeu";for(const p of (o.pl||[]))G.tots[p.id]=0;paint();};
+  N.on.go=o=>{if(isHost()||o.id!==G.host)return;G.hostSeen=Date.now();resetGame();G.n=o.n|0;G.dur=o.dur|0;G.st="jeu";G.goT=Date.now();for(const p of (o.pl||[]))G.tots[p.id]=0;paint();};
   N.on.q=o=>{if(isHost()||o.id!==G.host)return;G.hostSeen=Date.now();onQ(o);};
   N.on.ans=o=>{if(o.id!==G.host||o.k!==G.k)return;G.ans=new Set((o.who||[]).map(String));paintLeds();};
   N.on.r=o=>{if(isHost()||o.id!==G.host)return;G.hostSeen=Date.now();onR(o);};
@@ -12923,7 +12960,7 @@ const EL=(()=>{
   /* ----- commun ----- */
   function onQ(o){G.st="q";G.k=o.k|0;G.n=o.n|0;G.dur=o.dur|0;G.Q={q:String(o.q),o:(o.o||[]).map(String).slice(0,6),lab:String(o.lab||"")};G.pick=null;G.ans=new Set();G.rev=null;G.t0=Date.now();paint();}
   function choisir(c){if(G.st!=="q"||G.pick!==null)return;G.pick=c;const ms=Date.now()-G.t0;if(isHost())onAnswer(ME(),G.k,c,ms);else{N.send({t:"a",k:G.k,c,ms});G.ans.add(ME());}paint();}
-  function onR(o){G.st="r";G.prevRk=G.rk.slice();G.rk=(o.rk||[]).map(String);G.tots=o.tot||{};G.gain=o.gain||{};G.rev={ok:o.ok|0,e:String(o.e||""),pick:o.pick||{}};
+  function onR(o){G.st="r";G.prevRk=G.rk.slice();G.rk=(o.rk||[]).map(String);G.tots=o.tot||{};G.gain=o.gain||{};G.rev={ok:o.ok|0,e:String(o.e||""),pick:o.pick||{}};G.det=o.det&&typeof o.det==="object"?o.det:{};G.revT=Date.now();
     const mine=G.gain[ME()]|0;if(mine>0&&navigator.vibrate)try{navigator.vibrate(25);}catch(e){}paint();}
   function onF(o){G.st="fin";G.prevRk=G.rk.slice();G.rk=(o.rk||[]).map(String);G.tots=o.tot||{};G.fin={stats:o.stats||{},pl:o.pl||plArr()};
     for(const p of (o.pl||[]))if(!G.pl.has(p.id))G.pl.set(p.id,{id:p.id,nom:cleanName(p.nom),ind:p.ind|0,gr:p.gr|0});
@@ -12937,7 +12974,7 @@ const EL=(()=>{
     let o;try{o=JSON.parse(s);}catch(e){return;}if(!o||typeof o!=="object")return;
     G.ligue[id]={nom:cleanName(o.nom)||"?",xp:Math.max(0,+o.xp||0),p:Math.max(0,o.p|0),v:Math.max(0,o.v|0),maj:+o.maj||0};G.ligSeen=Date.now();if(G.st==="ligue")paint();};
   async function voirLigue(){const L=me().lig;if(!L)return;G.st="ligue";G.ligue={};G.err="";paint();
-    if(!(await N.connect())){G.err="Pas de liaison avec les relais : vérifie ta connexion internet.";paint();return;}
+    if(!(await N.connect())){G.err="Pas de connexion au serveur du jeu : vérifie ton internet (wifi ou 4G), puis réessaie.";paint();return;}
     if(N.room){G.err="Dans Claude, la ligue n'est pas disponible : elle passe par l'appli Android (APK).";paint();return;}
     N.ligPub(L,ligEntry());N.subscribe(TOPIC+"l/"+L+"/+");setTimeout(()=>{if(G.st==="ligue")paint();},2500);}
   function setLigue(code){const e=me();const c=cleanCode(code,6);if(c.length!==6){G.err="Le code d'une ligue a 6 caractères.";paint();return;}
@@ -12955,80 +12992,129 @@ const EL=(()=>{
       const g=showGain?(G.gain[id]|0):0;return `<li class="el-rr${id===ME()?" me":""}"><span class="el-rk">${i+1}</span><span class="el-nm">${esc(p.nom||"?")}${id===ME()?" <em>(toi)</em>":""}</span><span class="el-pt">${fmt(G.tots[id]|0)}${showGain&&g?` <small>+${fmt(g)}</small>`:""}</span>${mv}</li>`;}).join("");}
 
   function html(){return `<div id="el" class="el"></div>`;}
+  /* v28.3 : écrans réécrits pour qu'on comprenne tout de suite comment jouer entre potes : 1) ton prénom 2) créer OU rejoindre ;
+     le créateur envoie le code (partage du téléphone, ou copie), les places libres se remplissent, compte à rebours, détail des points. */
+  const WEB="https://digipackcontact-maker.github.io/objectif-pm-web/",CD_MS=3000;
+  function hostName(){const p=G.pl.get(G.host);return p&&p.nom?p.nom:"l'hôte";}
+  function invitation(){const c=G.code||"",e=me();return (e.nom||"Un pote")+" t'invite au Défi en ligne d'Objectif PM (le quiz du concours de police municipale).\nCode de la partie : "+c+"\nDans l'appli : Quiz, puis Défi en ligne, puis Rejoindre une partie."+(N.room?"":"\nPas encore l'appli ? Ouvre ce lien : "+WEB+"#rejoindre-"+c);}
+  const canShare=()=>!!(window.OPM&&typeof window.OPM.partager==="function")||!!navigator.share;
+  async function partager(){const t=invitation();
+    try{if(window.OPM&&typeof window.OPM.partager==="function"){window.OPM.partager(t);G.copie="";return;}}catch(e){}
+    try{if(navigator.share&&!N.room){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+    let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e2){}}
+    G.copie=ok?"Invitation copiée : colle-la dans ta conversation avec tes potes.":"Copie impossible ici : donne-leur simplement le code "+G.code+".";paint();}
+  function slots(){const ps=plArr();let h="";for(let i=0;i<MAXJ;i++){const p=ps[i];
+      h+=p?`<div class="el-slot on${p.id===ME()?" me":""}"><b>${esc(p.nom)}</b><span>${p.id===ME()?"toi":""}${p.id===G.host?(p.id===ME()?", tu as créé la partie":"a créé la partie"):""}${p.off?" (déconnecté)":""}</span></div>`:`<div class="el-slot">Place libre</div>`;}
+    return `<div class="el-slots">${h}</div>`;}
+  function panel(lab,big,sub,cls){return `<div class="el-radio${cls?" "+cls:""}"><div class="el-rlab">${lab}</div><div class="el-code"${big===G.code?` aria-label="Code ${esc(String(big||"").split("").join(" "))}"`:""}>${esc(big)}</div>${leds()}${sub?`<div class="el-rsub">${sub}</div>`:""}</div>`;}
+  const lettre=k=>"ABCDEF"[k]||"?";
   function paint(){const el=$el();if(!el)return;const e=me();let h="";
-    if(G.st==="menu"){h=`<h1>Défi en ligne</h1>
-      <p class="lead">Jusqu'à <b>8 joueurs</b> sur le même canal : les questions du concours, des points pour la bonne réponse et la rapidité, un classement après chaque question.</p>
+    if(G.st==="menu"){const pre=G.preCode||"";
+      h=`<div class="el-radio el-hero"><div class="el-rlab">Défi en ligne</div><h1 class="el-h">Le quiz du concours entre potes, en direct</h1>
+        <div class="el-leds" aria-hidden="true">${"<i class='el-led on'></i>".repeat(3)}${"<i class='el-led'></i>".repeat(5)}</div>
+        <p class="el-rsub">Jusqu'à 8 joueurs. Tout le monde a la même question en même temps : la bonne réponse et la rapidité rapportent des points.</p></div>
       ${G.info?`<div class="warn">${esc(G.info)}</div>`:""}${G.err?`<div class="warn">${esc(G.err)}</div>`:""}
-      <section class="card el-me"><label class="small muted" for="elNom">Ton prénom</label><input id="elNom" maxlength="18" value="${esc(e.nom)}" autocomplete="given-name" autocapitalize="words" placeholder="Ex. : Lucas">${gradeBar(e.xp)}
-        <p class="small muted" style="margin:6px 0 0">${e.p} partie${e.p>1?"s":""}${e.v?" · "+e.v+" victoire"+(e.v>1?"s":""):""}${e.best?" · record "+fmt(e.best)+" points":""}</p></section>
-      <div class="modes"><button class="mode hl" data-el="ouvrir"><b>Ouvrir un canal</b><span>Tu choisis le thème ; les autres entrent ton code</span></button>
-        <button class="mode" data-el="rejoindre"><b>Rejoindre un canal</b><span>Entre le code de 5 caractères donné par l'hôte</span></button></div>
-      <section class="card"><h3>Ma ligue</h3>${e.lig?`<p style="margin:0 0 8px">Code <b class="el-mono">${esc(e.lig)}</b> : donne-le à tes collègues pour qu'ils entrent dans ton classement.</p>
+      <section class="card el-step"><span class="el-sn" aria-hidden="true">1</span><div><label for="elNom"><b>Ton prénom</b></label>
+        <input id="elNom" maxlength="18" value="${esc(e.nom)}" autocomplete="given-name" autocapitalize="words" placeholder="Ex. : Lucas"><p class="small muted" style="margin:0">Tes potes te verront sous ce nom. Pas de nom de famille.</p></div></section>
+      <div class="el-step el-step2"><span class="el-sn" aria-hidden="true">2</span><b>Crée une partie, ou rejoins celle d'un pote</b></div>
+      <div class="el-choix">
+        <section class="card el-c"><h3>Créer une partie</h3><p class="small muted">Tu reçois un code, tu l'envoies à tes potes, puis tu lances quand tout le monde est là.</p>
+          <button class="btn primary full big" data-el="ouvrir">Créer une partie</button></section>
+        <section class="card el-c${pre?" pre":""}"><h3>Rejoindre une partie</h3><p class="small muted">${pre?"Code reçu dans l'invitation de ton pote :":"Tape le code de 5 caractères que ton pote t'a envoyé."}</p>
+          <label class="sr" for="elCode">Code de la partie</label><input id="elCode" class="el-in" maxlength="5" value="${esc(pre)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE">
+          <button class="btn primary full big" data-el="go">Rejoindre</button></section></div>
+      <section class="card"><h3>Comment se passe une partie</h3><ol class="el-how">
+        <li><span>Un joueur crée la partie : un code de 5 caractères s'affiche.</span></li>
+        <li><span>Il l'envoie à ses potes (bouton « Envoyer le code »). Chacun le tape dans « Rejoindre une partie ».</span></li>
+        <li><span>Quand tout le monde est là, il choisit le thème et lance. Les questions arrivent en même temps chez tout le monde, avec un chrono.</span></li>
+        <li><span>Après chaque question : la correction, puis le classement. À la fin : le podium.</span></li></ol></section>
+      <section class="card"><h3>Les points d'une question</h3>
+        <div class="el-bar"><span>Bonne réponse</span><i style="width:100%"></i><b>500</b></div>
+        <div class="el-bar"><span>Rapidité</span><i class="v" style="width:100%"></i><b>jusqu'à 500</b></div>
+        <div class="el-bar"><span>Série</span><i class="s" style="width:50%"></i><b>jusqu'à 250</b></div>
+        <p class="small muted" style="margin:8px 0 0">Plus tu réponds vite, plus la rapidité rapporte. La série, c'est 50 de plus par bonne réponse d'affilée. Une erreur ne fait rien perdre, mais casse la série.</p></section>
+      <section class="card"><h3>Ta progression</h3>${gradeBar(e.xp)}<p class="small muted" style="margin:6px 0 0">${e.p} partie${e.p>1?"s":""} jouée${e.p>1?"s":""}${e.v?", "+e.v+" victoire"+(e.v>1?"s":""):""}${e.best?", record : "+fmt(e.best)+" points":""}. Tes points s'additionnent d'une partie à l'autre ; les paliers reprennent les grades de la police municipale.</p></section>
+      <section class="card"><h3>Ligue entre potes</h3>${e.lig?`<p style="margin:0 0 8px">Ta ligue : <b class="el-mono">${esc(e.lig)}</b>. Donne ce code à tes potes : ils entrent dans le même classement, qui garde les points de toutes vos parties.</p>
         <div class="row"><button class="btn primary" data-el="ligue">Voir le classement</button><button class="btn" data-el="ligchg">Changer de ligue</button></div>`
-        :`<p style="margin:0 0 8px" class="muted">Une ligue garde les points de toutes vos parties : le classement dure, même après les avoir fermées.</p>
-        <div class="row"><button class="btn primary" data-el="ligneuve">Créer une ligue</button><button class="btn" data-el="ligchg">Entrer un code</button></div>`}</section>
-      <details class="card el-help"><summary>Comment ça marche</summary>
-        <p>L'hôte ouvre un canal et lit le code aux autres (ou l'envoie par message). Chacun l'entre dans « Rejoindre un canal ». Quand tout le monde est là, l'hôte lance la partie.</p>
-        <p><b>Points</b> : bonne réponse 500, rapidité jusqu'à 500 (plus tu réponds vite, plus tu gagnes), série de bonnes réponses jusqu'à 250. Une erreur ne coûte rien mais casse la série.</p>
-        <p><b>Grades</b> : tes points s'additionnent d'une partie à l'autre. Les paliers reprennent les vrais grades de la police municipale : gardien-brigadier et brigadier-chef principal (catégorie C), chef de service et ses deux grades principaux (catégorie B), directeur (catégorie A).</p>
-        <p><b>Données</b> : ton prénom et tes points passent par des relais internet publics (comme pour un jeu en ligne entre amis). Mets seulement ton prénom, pas ton nom de famille.</p></details>`;}
-    else if(G.st==="rejoindre"){h=`<button class="back" data-el="menu">‹ Défi en ligne</button><h1>Rejoindre un canal</h1>${G.err?`<div class="warn">${esc(G.err)}</div>`:""}
-      <section class="card"><label class="small muted" for="elCode">Code du canal</label><input id="elCode" class="el-in" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="•••••">
-      <button class="btn primary full" data-el="go" style="margin-top:12px">Rejoindre</button></section>`;}
+        :`<p style="margin:0 0 8px" class="muted">Un classement qui dure : il additionne les points de toutes vos parties, même après les avoir fermées.</p>
+        <div class="row"><button class="btn primary" data-el="ligneuve">Créer une ligue</button><button class="btn" data-el="ligchg">J'ai un code de ligue</button></div>`}</section>
+      <p class="small muted el-note">Ton prénom et tes points passent par des serveurs internet publics, comme dans un jeu en ligne entre amis. Tout le monde doit avoir internet pendant la partie.</p>`;}
     else if(G.st==="ligchg"){h=`<button class="back" data-el="menu">‹ Défi en ligne</button><h1>Entrer dans une ligue</h1>${G.err?`<div class="warn">${esc(G.err)}</div>`:""}
       <section class="card"><label class="small muted" for="elLig">Code de la ligue (6 caractères)</label><input id="elLig" class="el-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••">
       <button class="btn primary full" data-el="ligok" style="margin-top:12px">Entrer dans cette ligue</button></section>`;}
-    else if(G.st==="connexion"||G.st==="attente"){h=`${radio(G.st==="connexion"?"Recherche des relais…":"Appel de l'hôte…")}<p class="muted" style="text-align:center">${G.st==="connexion"?"Connexion aux relais en cours.":"En attente de la réponse de l'hôte."}</p><button class="btn full" data-el="quitter">Annuler</button>`;}
-    else if(G.st==="lobby"){const ps=plArr();h=`${radio(isHost()?"Lis ce code aux autres joueurs":"Tu es sur le canal")}
-      <section class="card"><h3>Joueurs (${ps.length} sur ${MAXJ})</h3><ul class="el-rank">${ps.map(p=>`<li class="el-rr lb${p.id===ME()?" me":""}"><span class="el-nm">${esc(p.nom)}${p.id===ME()?" <em>(toi)</em>":""}${p.id===G.host?" <em>· hôte</em>":""}</span><span class="el-gr small muted">${esc(GRADES[Math.min(GRADES.length-1,p.gr|0)][1])}</span></li>`).join("")}</ul></section>
-      ${isHost()?`<section class="card"><h3>Thème</h3><div class="chips">${THEMES.map(t=>`<button class="chip${G.th===t.id?" on":""}" data-th="${t.id}" aria-pressed="${G.th===t.id}">${esc(t.t)}</button>`).join("")}</div>
-        <h3 style="margin-top:14px">Questions</h3><div class="chips">${[5,10,15].map(n=>`<button class="chip${G.n===n?" on":""}" data-n="${n}" aria-pressed="${G.n===n}">${n}</button>`).join("")}</div>
-        <h3 style="margin-top:14px">Temps par question</h3><div class="chips">${[15,20,30].map(n=>`<button class="chip${G.dur===n?" on":""}" data-d="${n}" aria-pressed="${G.dur===n}">${n} s</button>`).join("")}</div></section>
-        <button class="btn primary full" data-el="lancer">${ps.length<2?"Lancer seul (pour essayer)":"Lancer la partie à "+ps.length}</button>`
-        :`<p class="muted" style="text-align:center">Thème : <b>${esc((THID[G.th]||THEMES[0]).t)}</b> · ${G.n} questions · ${G.dur} s<br>L'hôte lance la partie quand tout le monde est là.</p>
-        ${G.hostLig&&G.hostLig!==e.lig?`<button class="btn full" data-el="ligh">Entrer dans la ligue de l'hôte (${esc(G.hostLig)})</button>`:""}`}
-      <button class="btn full" data-el="quitter" style="margin-top:10px">Quitter le canal</button>`;}
-    else if(G.st==="jeu"){h=`${radio("La partie commence…")}`;}
+    else if(G.st==="connexion"||G.st==="attente"){const att=G.st==="attente";
+      h=`${panel(att?"Partie":"Connexion",att?G.code:"·····",att?"Recherche de la partie…":"Connexion au serveur du jeu…","el-scan")}
+      <p class="muted" style="text-align:center">${att?"On cherche la partie "+esc(G.code)+". Ton pote doit rester sur l'écran de sa partie.":"Quelques secondes…"}</p><button class="btn full" data-el="quitter">Annuler</button>`;}
+    else if(G.st==="lobby"){const ps=plArr(),n=ps.length;
+      if(isHost())h=`${panel("Code de la partie",G.code,"Donne ce code à tes potes")}
+        <button class="btn primary full big el-share" data-el="partager">${canShare()&&!N.room?"Envoyer le code à mes potes":"Copier l'invitation"}</button>
+        ${G.copie?`<p class="el-ok small">${esc(G.copie)}</p>`:""}
+        <section class="card"><h3>Joueurs <span class="muted">${n} sur ${MAXJ}</span></h3>${slots()}
+          <p class="small muted" style="margin:0">${n<2?"En attente de tes potes. Ils ouvrent Défi en ligne, tapent le code dans « Rejoindre une partie », et leur prénom apparaît ici.":"Tout le monde est là ? Choisis les réglages et lance."}</p></section>
+        <section class="card"><h3>Réglages</h3><p class="small muted" style="margin:0 0 6px">Thème</p><div class="chips">${THEMES.map(t=>`<button class="chip${G.th===t.id?" on":""}" data-th="${t.id}" aria-pressed="${G.th===t.id}">${esc(t.t)}</button>`).join("")}</div>
+          <p class="small muted" style="margin:12px 0 6px">Nombre de questions</p><div class="chips">${[5,10,15].map(x=>`<button class="chip${G.n===x?" on":""}" data-n="${x}" aria-pressed="${G.n===x}">${x}</button>`).join("")}</div>
+          <p class="small muted" style="margin:12px 0 6px">Temps pour répondre</p><div class="chips">${[15,20,30].map(x=>`<button class="chip${G.dur===x?" on":""}" data-d="${x}" aria-pressed="${G.dur===x}">${x} secondes</button>`).join("")}</div></section>
+        <button class="btn primary full big" data-el="lancer">${n<2?"Lancer seul pour essayer":"Lancer la partie à "+n}</button>
+        <button class="btn full" data-el="quitter" style="margin-top:10px">Fermer la partie</button>`;
+      else h=`${panel("Code de la partie",G.code,"Tu es dans la partie de "+esc(hostName()))}
+        <section class="card el-wait"><h3>${esc(hostName())} va lancer la partie</h3><p style="margin:0 0 6px">Thème : <b>${esc((THID[G.th]||THEMES[0]).t)}</b><br>${G.n} questions, ${G.dur} secondes pour répondre à chacune.</p>
+          <p class="small muted" style="margin:0">Reste sur cet écran : la première question arrive toute seule.</p></section>
+        <section class="card"><h3>Joueurs <span class="muted">${n} sur ${MAXJ}</span></h3>${slots()}</section>
+        ${G.hostLig&&G.hostLig!==e.lig?`<button class="btn full" data-el="ligh">Entrer dans la ligue de ${esc(hostName())} (${esc(G.hostLig)})</button>`:""}
+        <button class="btn full" data-el="quitter" style="margin-top:10px">Quitter la partie</button>`;}
+    else if(G.st==="jeu"){const left=Math.max(1,Math.ceil((CD_MS-(Date.now()-G.goT))/1000));
+      h=`<div class="el-radio el-go"><div class="el-rlab">C'est parti</div><div class="el-cd" data-cd="1">${left}</div>${leds()}<div class="el-rsub">Première question dans un instant. Réponds vite : la rapidité rapporte des points.</div></div>`;}
     else if(G.st==="q"&&G.Q){const el0=(Date.now()-G.t0)/1000,left=Math.max(0,G.dur-el0),act=plArr().filter(p=>!p.off).length;
-      h=`<div class="el-qhead"><span class="el-mono">Q ${G.k+1}/${G.n}</span>${leds()}<span class="el-mono">${esc(G.code)}</span></div>
+      h=`<div class="el-qhead"><span class="el-mono">Question ${G.k+1} sur ${G.n}</span>${leds()}<span class="el-mono el-left" data-left="1">${Math.ceil(left)} s</span></div>
       <div class="el-timer" aria-hidden="true"><i style="width:${(100*left/G.dur).toFixed(1)}%;transition:width ${left.toFixed(2)}s linear"></i></div>
       <div class="fq"><div class="muted small">${esc(G.Q.lab)}</div><h2 class="fq-q">${esc(G.Q.q)}</h2>
-      <div class="fq-opts" role="radiogroup" aria-label="Réponses">${G.Q.o.map((t,k)=>`<button type="button" class="fq-o${G.pick===k?" sel":""}" data-c="${k}" role="radio" aria-checked="${G.pick===k}" ${G.pick!==null?"disabled":""}><span class="fq-l" aria-hidden="true">${"ABCDEF"[k]}</span><span class="fq-t">${esc(t)}</span></button>`).join("")}</div>
-      <p class="muted small" style="text-align:center" data-wait="1">${G.pick===null?"Touche ta réponse : plus tu es rapide, plus tu gagnes.":G.ans.size+" sur "+act+" ont répondu"}</p></div>`;
+      <div class="fq-opts" role="radiogroup" aria-label="Réponses">${G.Q.o.map((t,k)=>`<button type="button" class="fq-o${G.pick===k?" sel":""}" data-c="${k}" role="radio" aria-checked="${G.pick===k}" ${G.pick!==null?"disabled":""}><span class="fq-l" aria-hidden="true">${lettre(k)}</span><span class="fq-t">${esc(t)}</span></button>`).join("")}</div>
+      <p class="muted small" style="text-align:center" data-wait="1">${G.pick===null?"Touche ta réponse : plus tu es rapide, plus tu gagnes.":G.pick<0?"Temps écoulé. "+G.ans.size+" sur "+act+" ont répondu.":"Réponse envoyée. "+G.ans.size+" sur "+act+" ont répondu."}</p></div>`;
       clearTimeout(paint.t);if(left>0&&G.pick===null)paint.t=setTimeout(()=>{if(G.st==="q"&&G.pick===null){G.pick=-1;paint();}},left*1000+50);}
-    else if(G.st==="r"&&G.Q&&G.rev){const R=G.rev,my=R.pick[ME()],g=G.gain[ME()]|0;
-      h=`<div class="el-qhead"><span class="el-mono">Q ${G.k+1}/${G.n}</span>${leds()}<span class="el-mono">${esc(G.code)}</span></div>
+    else if(G.st==="r"&&G.Q&&G.rev){const R=G.rev,my=R.pick[ME()],g=G.gain[ME()]|0,d=(G.det||{})[ME()],pos=G.rk.indexOf(ME())+1,der=G.k+1>=G.n;
+      const det=d&&d.length===3?`${fmt(d[0])} pour la bonne réponse + ${fmt(d[1])} de rapidité${d[2]?" + "+fmt(d[2])+" de série":""}`:"";
+      const ver=my===R.ok?`<b>Bonne réponse : +${fmt(g)} points</b>${det?`<span>${det}</span>`:""}`:my===undefined?`<b>Trop tard</b><span>Pas de réponse dans le temps. La bonne réponse était ${lettre(R.ok)}.</span>`:`<b>Raté</b><span>La bonne réponse était ${lettre(R.ok)}.</span>`;
+      h=`<div class="el-qhead"><span class="el-mono">Question ${G.k+1} sur ${G.n}</span>${leds()}<span class="el-mono">${pos?pos+(pos===1?"er":"e"):""}</span></div>
       <div class="fq done ${my===R.ok?"is-ok":"is-no"}"><h2 class="fq-q">${esc(G.Q.q)}</h2>
-      <div class="fq-opts">${G.Q.o.map((t,k)=>`<button type="button" class="fq-o${k===R.ok?" good":k===my?" bad":""}" disabled><span class="fq-l" aria-hidden="true">${"ABCDEF"[k]}</span><span class="fq-t">${esc(t)}</span></button>`).join("")}</div>
-      <div class="el-verdict ${my===R.ok?"ok":"no"}">${my===R.ok?"Bonne réponse : +"+fmt(g)+" points":my===undefined?"Pas de réponse à temps":"Mauvaise réponse"}</div>
+      <div class="fq-opts">${G.Q.o.map((t,k)=>`<button type="button" class="fq-o${k===R.ok?" good":k===my?" bad":""}" disabled><span class="fq-l" aria-hidden="true">${lettre(k)}</span><span class="fq-t">${esc(t)}</span></button>`).join("")}</div>
+      <div class="el-verdict ${my===R.ok?"ok":"no"}">${ver}</div>
       <p class="el-expl">${esc(R.e)}</p></div>
-      <section class="card"><h3>Main courante</h3><ol class="el-rank">${rankRows(G.rk,true)}</ol></section>
-      <p class="muted small" style="text-align:center">Question suivante dans quelques secondes…</p>`;}
+      <section class="card"><h3>Classement</h3><ol class="el-rank">${rankRows(G.rk,true)}</ol></section>
+      <p class="muted small" style="text-align:center">${der?"Résultats":"Question suivante"} dans <b data-next="1">${Math.max(0,Math.ceil((REVEAL_MS-(Date.now()-G.revT))/1000))}</b> s</p>`;}
     else if(G.st==="fin"&&G.fin){const rk=G.rk,pos=rk.indexOf(ME())+1,S=G.fin.stats[ME()]||{ok:0,sm:0},pts=G.tots[ME()]|0;
       const pod=rk.slice(0,3).map((id,i)=>{const p=G.pl.get(id)||{nom:"?",ind:0};return `<div class="el-pod p${i+1}"><span class="el-pn">${i+1}</span><b>${esc(p.nom)}</b><span class="el-mono">${fmt(G.tots[id]|0)}</span></div>`;}).join("");
-      h=`${radio("Fin de partie")}<div class="el-podium">${pod}</div>
-      <section class="card"><h3>Toi</h3><p style="margin:0 0 8px"><b>${pos}${pos===1?"er":"e"}</b> sur ${rk.length} · ${fmt(pts)} points · ${S.ok} bonne${S.ok>1?"s":""} réponse${S.ok>1?"s":""} sur ${G.n} · meilleure série ${S.sm}</p>${gradeBar(me().xp)}</section>
-      <section class="card"><h3>Classement de la partie</h3><ol class="el-rank">${rankRows(rk,false)}</ol></section>
-      ${isHost()?`<button class="btn primary full" data-el="rejouer">Nouvelle partie avec les mêmes joueurs</button>`:`<p class="muted small" style="text-align:center">L'hôte peut relancer une partie sur le même canal.</p>`}
-      <button class="btn full" data-el="quitter" style="margin-top:10px">Quitter le canal</button>`;}
+      h=`<div class="el-radio"><div class="el-rlab">Fin de la partie</div><div class="el-h el-fin">${pos===1&&rk.length>1?"Tu as gagné !":pos?"Tu finis "+pos+(pos===1?"er":"e")+" sur "+rk.length:"Partie terminée"}</div>${leds()}</div>
+      <div class="el-podium">${pod}</div>
+      <section class="card"><h3>Ta partie</h3><p style="margin:0 0 8px">${fmt(pts)} points, ${S.ok} bonne${S.ok>1?"s":""} réponse${S.ok>1?"s":""} sur ${G.n}, meilleure série : ${S.sm}. Ces points s'ajoutent à ton total.</p>${gradeBar(me().xp)}</section>
+      <section class="card"><h3>Classement final</h3><ol class="el-rank">${rankRows(rk,false)}</ol></section>
+      ${isHost()?`<button class="btn primary full big" data-el="rejouer">Rejouer avec les mêmes joueurs</button>`:`<p class="muted small" style="text-align:center">Reste ici si tu veux rejouer : ${esc(hostName())} peut relancer une partie avec vous.</p>`}
+      <button class="btn full" data-el="quitter" style="margin-top:10px">${isHost()?"Fermer la partie":"Quitter la partie"}</button>`;}
     else if(G.st==="ligue"){const L=e.lig,rows=Object.entries(G.ligue).sort((a,b)=>b[1].xp-a[1].xp);
       h=`<button class="back" data-el="menu">‹ Défi en ligne</button><h1>Ligue ${esc(L||"")}</h1>${G.err?`<div class="warn">${esc(G.err)}</div>`:""}
-      <p class="muted">Tous les points des parties de chaque membre. Le code <b class="el-mono">${esc(L||"")}</b> suffit pour entrer dans la ligue.</p>
-      ${rows.length?`<ol class="el-rank">${rows.map(([id,r],i)=>`<li class="el-rr lg${id===ME()?" me":""}"><span class="el-rk">${i+1}</span><span class="el-nm">${esc(r.nom)}${id===ME()?" <em>(toi)</em>":""}<br><span class="small muted">${esc(GRADES[gradeOf(r.xp)][1])} · ${r.p} partie${r.p>1?"s":""}${r.v?" · "+r.v+" victoire"+(r.v>1?"s":""):""}</span></span><span class="el-pt">${fmt(r.xp)}</span></li>`).join("")}</ol>`
+      <p class="muted">Tous les points des parties de chaque membre. Pour faire entrer un pote : donne-lui le code <b class="el-mono">${esc(L||"")}</b>, il le tape dans « J'ai un code de ligue ».</p>
+      ${rows.length?`<ol class="el-rank">${rows.map(([id,r],i)=>`<li class="el-rr lg${id===ME()?" me":""}"><span class="el-rk">${i+1}</span><span class="el-nm">${esc(r.nom)}${id===ME()?" <em>(toi)</em>":""}<br><span class="small muted">${esc(GRADES[gradeOf(r.xp)][1])}, ${r.p} partie${r.p>1?"s":""}${r.v?", "+r.v+" victoire"+(r.v>1?"s":""):""}</span></span><span class="el-pt">${fmt(r.xp)}</span></li>`).join("")}</ol>`
         :`<p class="muted" style="text-align:center">${G.err?"":"Lecture du classement…"}</p>`}
-      <p class="small muted">Le classement est gardé par des relais publics : si l'un l'oublie, chaque membre le refait en ouvrant cet écran.</p>`;}
-    el.innerHTML=h;}
+      <p class="small muted">Le classement est gardé par des serveurs publics : si l'un l'oublie, chaque membre le refait en ouvrant cet écran.</p>`;}
+    if(paint.lastSt!==G.st){paint.lastSt=G.st;if(view&&location.hash.slice(1)==="enligne")try{window.scrollTo(0,0);}catch(e){}}
+    el.innerHTML=h;ticker();}
+  /* compte à rebours, secondes restantes, question suivante : un seul minuteur pendant la partie */
+  let uiT=null;
+  function ticker(){if(uiT||!["jeu","q","r"].includes(G.st))return;uiT=setInterval(()=>{const el=$el();if(!el||!["jeu","q","r"].includes(G.st)){clearInterval(uiT);uiT=null;return;}const now=Date.now();
+      if(G.st==="q"){const s=el.querySelector("[data-left]");if(s)s.textContent=Math.max(0,Math.ceil(G.dur-(now-G.t0)/1000))+" s";}
+      else if(G.st==="r"){const s=el.querySelector("[data-next]");if(s)s.textContent=Math.max(0,Math.ceil((REVEAL_MS-(now-G.revT))/1000));}
+      else{const s=el.querySelector("[data-cd]");if(s)s.textContent=Math.max(1,Math.ceil((CD_MS-(now-G.goT))/1000));}},250);}
 
-  function bind(v){view=v;const el=$el();if(!el)return;me();if(G.st!=="menu"&&!G.code&&!["rejoindre","ligchg","ligue"].includes(G.st))G.st="menu";paint();
+  function bind(v){view=v;const el=$el();if(!el)return;me();
+    {const m=/^#rejoindre-([A-Za-z0-9]{5})$/.exec(location.hash);if(m){G.preCode=m[1].toUpperCase();if(!G.code)G.st="menu";try{history.replaceState(null,"","#enligne");}catch(e){}}}if(G.st!=="menu"&&!G.code&&!["rejoindre","ligchg","ligue"].includes(G.st))G.st="menu";paint();
     el.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!el.contains(b))return;
       const a=b.dataset.el;
       if(b.dataset.c!==undefined){choisir(+b.dataset.c);return;}
       if(b.dataset.th&&isHost()){G.th=b.dataset.th;lobby();paint();return;}
       if(b.dataset.n&&isHost()){G.n=+b.dataset.n;lobby();paint();return;}
       if(b.dataset.d&&isHost()){G.dur=+b.dataset.d;lobby();paint();return;}
-      if(["ouvrir","rejoindre","ligue","ligchg","ligneuve"].includes(a)&&needName())return;
-      if(a==="ouvrir")ouvrir();else if(a==="rejoindre"){G.err="";G.st="rejoindre";paint();const i=document.getElementById("elCode");if(i)i.focus();}
-      else if(a==="go"){const i=document.getElementById("elCode");rejoindre(i?i.value:"");}
+      if(["ouvrir","go","ligue","ligchg","ligneuve"].includes(a)&&needName())return;
+      if(a==="ouvrir")ouvrir();else if(a==="rejoindre"){const i=document.getElementById("elCode");if(i)i.focus();}else if(a==="partager")partager();
+      else if(a==="go"){const i=document.getElementById("elCode");G.preCode="";rejoindre(i?i.value:"");}
       else if(a==="lancer")lancer();else if(a==="rejouer")rejouer();else if(a==="quitter")quit("");
       else if(a==="menu"){G.err="";G.st="menu";paint();}
       else if(a==="ligue")voirLigue();else if(a==="ligchg"){G.err="";G.st="ligchg";paint();}
@@ -13037,7 +13123,7 @@ const EL=(()=>{
       else if(a==="ligh"&&G.hostLig){setLigue(G.hostLig);paint();}});
     el.addEventListener("input",ev=>{const t=ev.target;if(t.id==="elNom"){const e=me();e.nom=cleanName(t.value);lsSet();if(e.nom&&G.err===NEED_NAME){G.err="";const w=el.querySelector(".warn");if(w)w.remove();}}
       else if(t.id==="elCode"){const c=cleanCode(t.value,5);if(t.value!==c)t.value=c;}else if(t.id==="elLig"){const c=cleanCode(t.value,6);if(t.value!==c)t.value=c;}});
-    el.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;if(ev.target.id==="elCode")rejoindre(ev.target.value);else if(ev.target.id==="elLig"){setLigue(ev.target.value);if(!G.err){G.st="menu";paint();}}});}
+    el.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;if(ev.target.id==="elNom"){ev.target.blur();return;}if(ev.target.id==="elCode"){if(needName())return;G.preCode="";rejoindre(ev.target.value);}else if(ev.target.id==="elLig"){setLigue(ev.target.value);if(!G.err){G.st="menu";paint();}}});}
   /* quitter l'écran = quitter le canal (les autres le voient tout de suite) */
   window.addEventListener("hashchange",()=>{if(location.hash.slice(1)!=="enligne"&&G.code)quit("");});
   window.addEventListener("pagehide",()=>{if(G.code)N.leave();});
