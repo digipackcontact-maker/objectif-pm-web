@@ -1,7 +1,7 @@
 /* Objectif PM, version web : l'appli s'ouvre sans internet après la première visite.
    La page : réseau d'abord (pour recevoir les nouvelles versions), sinon la copie gardée. Les voix (vx/) : gardées au fur et à mesure.
    Le défi en ligne passe par des relais internet (WebSocket) : il ne passe jamais par ce fichier. */
-const COEUR="opm-coeur-54ca4377affb", VOIX="opm-voix-6e50dec64a50";
+const COEUR="opm-coeur-32763f1f3f18", VOIX="opm-voix-6e50dec64a50";
 const BASE=["./","index.html","acces.txt","ortho_jm.jpg","manifest.webmanifest","icones/favicon-48.png","icones/icone-192.png","icones/icone-512.png","icones/icone-apple-180.png","icones/icone-masquable-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(COEUR).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("opm-")&&k!==COEUR&&k!==VOIX).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

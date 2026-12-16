@@ -446,7 +446,7 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-7
 .el-share{margin:0 0 8px}.el-ok{color:var(--ok);text-align:center;margin:0 0 12px;font-weight:600}
 .el-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .el-slot{border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:50px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.el-slot.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.el-slot:not(.on){min-height:40px}.el-slot.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .el-slot.me{box-shadow:inset 0 0 0 1px var(--accent)}
 .el-slot b{overflow-wrap:anywhere;font-size:16px}.el-slot span{font-size:12.5px;color:var(--muted)}.el-slot span:empty{display:none}
 .el-wait h3{margin-top:0}
@@ -458,7 +458,18 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-7
 .el-scan .el-led:nth-child(2){animation-delay:.2s}.el-scan .el-led:nth-child(3){animation-delay:.4s}.el-scan .el-led:nth-child(4){animation-delay:.6s}
 .el-scan .el-led:nth-child(5){animation-delay:.8s}.el-scan .el-led:nth-child(6){animation-delay:1s}.el-scan .el-led:nth-child(7){animation-delay:1.2s}.el-scan .el-led:nth-child(8){animation-delay:1.4s}
 @keyframes elscan{0%,40%,100%{background:#22304A;box-shadow:inset 0 0 0 1px #33456A}15%{background:#6EA4FF;box-shadow:0 0 8px rgba(110,164,255,.7)}}
-@media (prefers-reduced-motion:reduce){.el-timer i{transition:none!important}.el-led{transition:none}.el-scan .el-led{animation:none}}
+/* v28.5 : salle d'attente */
+.el-att{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-weight:600}
+.el-att i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(22,82,196,.45);animation:elatt 1.6s infinite}
+@keyframes elatt{0%{box-shadow:0 0 0 0 rgba(22,82,196,.45)}70%{box-shadow:0 0 0 10px rgba(22,82,196,0)}100%{box-shadow:0 0 0 0 rgba(22,82,196,0)}}
+.el-slot.neuf{animation:elneuf 1.4s ease-out}
+@keyframes elneuf{0%{transform:scale(.92);background:var(--ok-soft);border-color:var(--ok)}100%{transform:none}}
+.el .btn.primary[disabled]{opacity:.55;cursor:default;flex-direction:column;gap:0;line-height:1.25}
+.el-reg{padding-top:12px;padding-bottom:12px}.el-regs{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.el-regs::-webkit-details-marker{display:none}.el-regs b{font-family:var(--display);font-size:18px}.el-regs span{grid-column:1;font-size:14px;color:var(--muted)}
+.el-regs em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:600;color:var(--accent);font-size:14px}.el-reg[open] .el-regs em{visibility:hidden}.el-regb{margin-top:8px}
+.el-lien{display:block;margin:10px auto 0;background:none;border:0;color:var(--accent);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.el-timer i{transition:none!important}.el-led{transition:none}.el-scan .el-led{animation:none}.el-att i,.el-slot.neuf{animation:none}}
 </style>
 </head>
 <body>
@@ -1094,7 +1105,7 @@ const MODULES = [
 <tr><td>Judiciaire</td><td>Les juges et tribunaux</td><td>Tranche les litiges et sanctionne les infractions</td></tr></table>
 <p>La Constitution parle d'« autorité judiciaire » (titre VIII), dont le Président de la République est garant de l'indépendance (art. 64).</p>` },
   { h:"Le Président de la République", html:`
-<p>Élu au <b>suffrage universel direct pour 5 ans</b>, au plus deux mandats consécutifs. Il siège au <b>palais de l'Élysée</b>. Président actuel : <b>Emmanuel Macron</b>, depuis le 14 mai 2017, réélu en 2022 ; son second mandat prend fin le 13 mai 2027. Prochaine élection présidentielle : <b>18 avril et 2 mai 2027</b>.</p>
+<p>Élu au <b>suffrage universel direct pour 5 ans</b>, au plus deux mandats consécutifs. Il siège au <b>palais de l'Élysée</b>. Président actuel : <b>Emmanuel Macron</b>, depuis le 14 mai 2017, réélu en 2022 ; son second mandat prend fin le 13 mai 2027. Prochaine élection présidentielle : prévue les <b>18 avril et 2 mai 2027</b> (dates annoncées le 1er juillet 2026 ; le 10 décembre 2026, le Président a demandé de nouvelles consultations sur ces dates : vérifie-les avant ton concours).</p>
 <table class="tb"><tr><th>Article</th><th>Pouvoir</th></tr>
 <tr><td>5</td><td>Veille au respect de la Constitution, assure par son arbitrage le fonctionnement régulier des pouvoirs publics ; garant de l'indépendance nationale et de l'intégrité du territoire</td></tr>
 <tr><td>8</td><td>Nomme le Premier ministre ; nomme les autres ministres <b>sur proposition du Premier ministre</b></td></tr>
@@ -1853,6 +1864,7 @@ const SOURCES = [
  ["Création de l'homicide routier (Banque des Territoires)","https://www.banquedesterritoires.fr/creation-de-lhomicide-routier-la-loi-entre-en-vigueur"],
  ["Le projet de loi sur les polices municipales va-t-il être enterré ? (Maire-info, sept. 2026)","https://www.maire-info.com/polices-municipales/le-projet-loi-sur-les-polices-municipales-va-t-il-etre-enterre--article-31047"],
   ["Le projet de loi sur les polices municipales au moins reporté, peut-être enterré (Maire-info, 26 nov. 2026)","https://www.maire-info.com/imprimer2.php?param=31330"],
+  ["Présidentielle 2027 : jusqu'à quand les dates peuvent-elles être modifiées ? (LCP, 10 déc. 2026)","https://lcp.fr/actualites/presidentielle-2027-jusqu-a-quand-les-dates-de-l-election-peuvent-elles-etre-modifiees"],
   ["Polices municipales : « le Premier ministre s'est engagé à ce que la loi soit votée » (Weka, 7 déc. 2026)","https://www.weka.fr/actualite/interviews/polices-municipales-le-premier-ministre-s-est-engage-a-ce-que-la-loi-soit-votee-dans-les-temps-231740"],
  ["Le Sénat adopte le projet de loi sur les polices municipales (Weka, fév. 2026)","https://www.weka.fr/actualite/securite/article/le-senat-adopte-le-projet-de-loi-renforcant-les-prerogatives-des-polices-municipales-210630/"],
  ["Municipales : à Nice, Éric Ciotti gagne (LCP)","https://lcp.fr/actualites/municipales-a-nice-eric-ciotti-gagne-contre-son-rival-christian-estrosi-434017"],
@@ -12902,7 +12914,7 @@ const EL=(()=>{
   function myEntry(){const e=me();return {id:e.id,nom:e.nom,gr:gradeOf(e.xp),lig:e.lig||"",ind:0,last:Date.now()};}
 
   function resetGame(){clearInterval(G.tick);clearTimeout(G.nextT);G.k=-1;G.Q=null;G.pick=null;G.ans=new Set();G.rev=null;G.tots={};G.gain={};G.rk=[];G.prevRk=[];G.stats={};G.fin=null;G.det={};G.copie="";G.list=[];G.A={};G.streak={};}
-  function quit(msg){clearInterval(hbT);clearInterval(joinT);hbT=joinT=null;N.leave();resetGame();G.st="menu";G.role=null;G.code=null;G.host=null;G.pl=new Map();G.info=msg||"";paint();}
+  function quit(msg){vus=new Set();clearInterval(hbT);clearInterval(joinT);hbT=joinT=null;N.leave();resetGame();G.st="menu";G.role=null;G.code=null;G.host=null;G.pl=new Map();G.info=msg||"";paint();}
   function startHB(){clearInterval(hbT);hbT=setInterval(()=>{N.send({t:"hb"});N.keep();
       if(isHost()){const now=Date.now();let ch=false;for(const p of [...G.pl.values()])if(p.id!==ME()&&now-p.last>15000){if(G.st==="lobby"){G.pl.delete(p.id);ch=true;}else p.off=1;}if(ch){lobby();paint();}else if(G.st==="lobby")lobby();}
       else if(G.code&&G.host&&Date.now()-G.hostSeen>16000)quit("La partie s'est arrêtée : "+hostName()+" a quitté, ou la connexion est coupée.");},HB_MS);}
@@ -12918,7 +12930,7 @@ const EL=(()=>{
     const p=known||{id:o.id,ind:nextInd()};p.nom=uniqueName(cleanName(o.nom)||"Joueur",o.id);p.gr=Math.max(0,Math.min(GRADES.length-1,o.gr|0));p.lig=cleanCode(o.lig,6);p.last=Date.now();p.off=0;G.pl.set(o.id,p);lobby();paint();};
   N.on.hb=o=>{const p=G.pl.get(o.id);if(p){p.last=Date.now();p.off=0;}if(o.id===G.host)G.hostSeen=Date.now();};
   N.on.bye=o=>{if(o.id===G.host&&!isHost()){quit(hostName()+" a fermé la partie.");return;}if(isHost()){if(G.st==="lobby")G.pl.delete(o.id);else{const p=G.pl.get(o.id);if(p)p.off=1;}lobby();paint();}};
-  function lancer(){if(!isHost()||G.st!=="lobby")return;const l=pool(G.th);if(!l.length)return;resetGame();
+  function lancer(seul){if(!isHost()||G.st!=="lobby")return;if(!seul&&plArr().filter(p=>!p.off).length<2)return;const l=pool(G.th);if(!l.length)return;resetGame();
     G.list=shuf(l).slice(0,G.n).map(q=>{const ord=shuf(q.o.map((_,i)=>i));return {q:q.q,o:ord.map(i=>q.o[i]),a:ord.indexOf(q.a),e:q.e,lab:q.lab};});
     for(const p of G.pl.values()){G.tots[p.id]=0;G.streak[p.id]=0;G.stats[p.id]={ok:0,sm:0};}
     G.st="jeu";G.goT=Date.now();N.send({t:"go",th:G.th,n:G.list.length,dur:G.dur,pl:plArr().map(p=>({id:p.id,nom:p.nom,ind:p.ind,gr:p.gr}))});paint();G.nextT=setTimeout(nextQ,CD_MS);}
@@ -13003,8 +13015,10 @@ const EL=(()=>{
     try{if(navigator.share&&!N.room){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==="AbortError")return;}
     let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e2){}}
     G.copie=ok?"Invitation copiée : colle-la dans ta conversation avec tes potes.":"Copie impossible ici : donne-leur simplement le code "+G.code+".";paint();}
-  function slots(){const ps=plArr();let h="";for(let i=0;i<MAXJ;i++){const p=ps[i];
-      h+=p?`<div class="el-slot on${p.id===ME()?" me":""}"><b>${esc(p.nom)}</b><span>${p.id===ME()?"toi":""}${p.id===G.host?(p.id===ME()?", tu as créé la partie":"a créé la partie"):""}${p.off?" (déconnecté)":""}</span></div>`:`<div class="el-slot">Place libre</div>`;}
+  let vus=new Set();
+  function slots(){const ps=plArr();let h="";const neuf=ps.filter(p=>!vus.has(p.id)&&p.id!==ME());if(vus.size&&neuf.length&&isHost()&&navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
+    const premier=!vus.size;vus=new Set(ps.map(p=>p.id));for(let i=0;i<MAXJ;i++){const p=ps[i];
+      h+=p?`<div class="el-slot on${p.id===ME()?" me":""}${!premier&&neuf.includes(p)?" neuf":""}"><b>${esc(p.nom)}</b><span>${p.id===ME()?"toi":""}${p.id===G.host?(p.id===ME()?", tu as créé la partie":"a créé la partie"):""}${p.off?" (déconnecté)":""}</span></div>`:`<div class="el-slot">Place libre</div>`;}
     return `<div class="el-slots">${h}</div>`;}
   function panel(lab,big,sub,cls){return `<div class="el-radio${cls?" "+cls:""}"><div class="el-rlab">${lab}</div><div class="el-code"${big===G.code?` aria-label="Code ${esc(String(big||"").split("").join(" "))}"`:""}>${esc(big)}</div>${leds()}${sub?`<div class="el-rsub">${sub}</div>`:""}</div>`;}
   const lettre=k=>"ABCDEF"[k]||"?";
@@ -13045,21 +13059,26 @@ const EL=(()=>{
     else if(G.st==="connexion"||G.st==="attente"){const att=G.st==="attente";
       h=`${panel(att?"Partie":"Connexion",att?G.code:"·····",att?"Recherche de la partie…":"Connexion au serveur du jeu…","el-scan")}
       <p class="muted" style="text-align:center">${att?"On cherche la partie "+esc(G.code)+". Ton pote doit rester sur l'écran de sa partie.":"Quelques secondes…"}</p><button class="btn full" data-el="quitter">Annuler</button>`;}
-    else if(G.st==="lobby"){const ps=plArr(),n=ps.length;
+    else if(G.st==="lobby"){const ps=plArr(),n=ps.length,act=ps.filter(p=>!p.off).length;
+      /* v28.5 : une vraie salle d'attente. Le créateur attend ses potes ; on ne peut pas lancer à un seul joueur par erreur
+         (le jeu seul reste possible, mais par un petit lien à part) ; chaque arrivée se voit (place qui s'allume, vibration). */
+      const attente=`<div class="el-att"><i aria-hidden="true"></i><span>${isHost()?(n<2?"En attente de tes potes…":`${n} joueurs dans la salle. D'autres peuvent encore arriver.`):`En attente du lancement par ${esc(hostName())}…`}</span></div>`;
       if(isHost())h=`${panel("Code de la partie",G.code,"Donne ce code à tes potes")}
         <button class="btn primary full big el-share" data-el="partager">${canShare()&&!N.room?"Envoyer le code à mes potes":"Copier l'invitation"}</button>
         ${G.copie?`<p class="el-ok small">${esc(G.copie)}</p>`:""}
-        <section class="card"><h3>Joueurs <span class="muted">${n} sur ${MAXJ}</span></h3>${slots()}
-          <p class="small muted" style="margin:0">${n<2?"En attente de tes potes. Ils ouvrent Défi en ligne, tapent le code dans « Rejoindre une partie », et leur prénom apparaît ici.":"Tout le monde est là ? Choisis les réglages et lance."}</p></section>
-        <section class="card"><h3>Réglages</h3><p class="small muted" style="margin:0 0 6px">Thème</p><div class="chips">${THEMES.map(t=>`<button class="chip${G.th===t.id?" on":""}" data-th="${t.id}" aria-pressed="${G.th===t.id}">${esc(t.t)}</button>`).join("")}</div>
+        <section class="card el-salle"><h3>Salle d'attente <span class="muted">${n} sur ${MAXJ}</span></h3>${attente}${slots()}
+          <p class="small muted" style="margin:0">${n<2?"Dès qu'un pote tape le code dans « Rejoindre une partie », son prénom apparaît ici. Attends que tout le monde soit là, puis lance.":"Tout le monde est là ? Choisis les réglages, puis lance la partie."}</p></section>
+        ${n<2?`<button class="btn primary full big" disabled aria-disabled="true">Lancer la partie<br><span class="small" style="font-weight:500">il faut au moins 2 joueurs</span></button>
+          <button class="el-lien" data-el="seul">Je n'attends personne : jouer seul</button>`
+          :`<button class="btn primary full big" data-el="lancer">Lancer la partie à ${act}</button>`}
+        <details class="card el-reg"${G.regOpen?" open":""}><summary class="el-regs"><b>Réglages</b><span>${esc((THID[G.th]||THEMES[0]).t)}, ${G.n} questions, ${G.dur} s par question</span><em>Modifier</em></summary><div class="el-regb"><p class="small muted" style="margin:0 0 6px">Thème</p><div class="chips">${THEMES.map(t=>`<button class="chip${G.th===t.id?" on":""}" data-th="${t.id}" aria-pressed="${G.th===t.id}">${esc(t.t)}</button>`).join("")}</div>
           <p class="small muted" style="margin:12px 0 6px">Nombre de questions</p><div class="chips">${[5,10,15].map(x=>`<button class="chip${G.n===x?" on":""}" data-n="${x}" aria-pressed="${G.n===x}">${x}</button>`).join("")}</div>
-          <p class="small muted" style="margin:12px 0 6px">Temps pour répondre</p><div class="chips">${[15,20,30].map(x=>`<button class="chip${G.dur===x?" on":""}" data-d="${x}" aria-pressed="${G.dur===x}">${x} secondes</button>`).join("")}</div></section>
-        <button class="btn primary full big" data-el="lancer">${n<2?"Lancer seul pour essayer":"Lancer la partie à "+n}</button>
+          <p class="small muted" style="margin:12px 0 6px">Temps pour répondre</p><div class="chips">${[15,20,30].map(x=>`<button class="chip${G.dur===x?" on":""}" data-d="${x}" aria-pressed="${G.dur===x}">${x} secondes</button>`).join("")}</div></div></details>
         <button class="btn full" data-el="quitter" style="margin-top:10px">Fermer la partie</button>`;
       else h=`${panel("Code de la partie",G.code,"Tu es dans la partie de "+esc(hostName()))}
-        <section class="card el-wait"><h3>${esc(hostName())} va lancer la partie</h3><p style="margin:0 0 6px">Thème : <b>${esc((THID[G.th]||THEMES[0]).t)}</b><br>${G.n} questions, ${G.dur} secondes pour répondre à chacune.</p>
-          <p class="small muted" style="margin:0">Reste sur cet écran : la première question arrive toute seule.</p></section>
-        <section class="card"><h3>Joueurs <span class="muted">${n} sur ${MAXJ}</span></h3>${slots()}</section>
+        <section class="card el-wait el-salle"><h3>Salle d'attente <span class="muted">${n} sur ${MAXJ}</span></h3>${attente}
+          <p style="margin:0 0 6px">Thème : <b>${esc((THID[G.th]||THEMES[0]).t)}</b><br>${G.n} questions, ${G.dur} secondes pour répondre à chacune.</p>${slots()}
+          <p class="small muted" style="margin:0">Reste sur cet écran : la première question arrive toute seule quand ${esc(hostName())} lance.</p></section>
         ${G.hostLig&&G.hostLig!==e.lig?`<button class="btn full" data-el="ligh">Entrer dans la ligue de ${esc(hostName())} (${esc(G.hostLig)})</button>`:""}
         <button class="btn full" data-el="quitter" style="margin-top:10px">Quitter la partie</button>`;}
     else if(G.st==="jeu"){const left=Math.max(1,Math.ceil((CD_MS-(Date.now()-G.goT))/1000));
@@ -13106,7 +13125,7 @@ const EL=(()=>{
 
   function bind(v){view=v;const el=$el();if(!el)return;me();
     {const m=/^#rejoindre-([A-Za-z0-9]{5})$/.exec(location.hash);if(m){G.preCode=m[1].toUpperCase();if(!G.code)G.st="menu";try{history.replaceState(null,"","#enligne");}catch(e){}}}if(G.st!=="menu"&&!G.code&&!["rejoindre","ligchg","ligue"].includes(G.st))G.st="menu";paint();
-    el.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!el.contains(b))return;
+    el.addEventListener("click",ev=>{const sm=ev.target.closest("summary.el-regs");if(sm){G.regOpen=!sm.parentElement.open;return;}const b=ev.target.closest("button");if(!b||!el.contains(b))return;
       const a=b.dataset.el;
       if(b.dataset.c!==undefined){choisir(+b.dataset.c);return;}
       if(b.dataset.th&&isHost()){G.th=b.dataset.th;lobby();paint();return;}
@@ -13115,7 +13134,7 @@ const EL=(()=>{
       if(["ouvrir","go","ligue","ligchg","ligneuve"].includes(a)&&needName())return;
       if(a==="ouvrir")ouvrir();else if(a==="rejoindre"){const i=document.getElementById("elCode");if(i)i.focus();}else if(a==="partager")partager();
       else if(a==="go"){const i=document.getElementById("elCode");G.preCode="";rejoindre(i?i.value:"");}
-      else if(a==="lancer")lancer();else if(a==="rejouer")rejouer();else if(a==="quitter")quit("");
+      else if(a==="lancer")lancer();else if(a==="seul")lancer(true);else if(a==="rejouer")rejouer();else if(a==="quitter")quit("");
       else if(a==="menu"){G.err="";G.st="menu";paint();}
       else if(a==="ligue")voirLigue();else if(a==="ligchg"){G.err="";G.st="ligchg";paint();}
       else if(a==="ligneuve"){setLigue(rid(6));}
